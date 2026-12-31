@@ -1,0 +1,117 @@
+/// Weekly sales and orders for each brand, in the brand's own currency.
+table Weekly
+	lineageTag: 2eb17126-822d-5abd-a376-d879689ca589
+
+	/// Blank unless one brand is chosen, so currencies are never added together.
+	measure Sales = IF(HASONEVALUE(Brand[Brand]), SUM(Weekly[Weekly Sales]))
+		lineageTag: 7a10bd31-49a5-52de-a559-0ab03319e380
+
+		formatStringDefinition = SELECTEDVALUE(Brand[Money Format], "#,0")
+
+	measure Orders = IF(HASONEVALUE(Brand[Brand]), SUM(Weekly[Weekly Orders]))
+		formatString: #,0
+		lineageTag: 3b45ee22-878f-5720-a0a6-3a37acfb3691
+
+	measure 'Orders from New Customers' = IF(HASONEVALUE(Brand[Brand]), DIVIDE(SUM(Weekly[Weekly New Orders]), SUM(Weekly[Weekly Orders])))
+		formatString: 0%
+		lineageTag: 694837d7-296e-551b-afc2-afea2d009dd4
+
+	measure 'Average Weekly Sales' = DIVIDE([Sales], COUNTROWS(Weekly))
+		lineageTag: 8ea41ae6-d1cb-5fbc-9d3c-aa5e78ff8f74
+
+		formatStringDefinition = SELECTEDVALUE(Brand[Money Format], "#,0")
+
+	measure 'Average Weekly Spending' = DIVIDE([Ad Spending], COUNTROWS(Weekly))
+		lineageTag: 9bb6857a-b4fc-5dfc-9bd7-0334836d27ee
+
+		formatStringDefinition = SELECTEDVALUE(Brand[Money Format], "#,0")
+
+	measure 'Sales Note' =
+			VAR FirstWeek = MIN(Weekly[Week])
+			VAR LastDay = MAX(Weekly[Week]) + 6
+			RETURN
+			    COUNTROWS(Weekly) & " weeks, " & FORMAT(FirstWeek, "mmm yyyy") & " to " & FORMAT(LastDay, "mmm yyyy")
+		lineageTag: 6627b8b4-c5f3-57b1-b289-97d63a2bec0c
+
+	measure 'Spending Note' =
+			VAR FirstRow = TOPN(1, FILTER(ADDCOLUMNS(VALUES(Channel[Channel]), "Spent", [Ad Spending]), [Spent] > 0), [Spent], DESC, Channel[Channel], ASC)
+			RETURN
+			    MAXX(FirstRow, FORMAT(DIVIDE([Spent], CALCULATE([Ad Spending], REMOVEFILTERS(Channel))), "0%") & " " & Channel[Channel])
+		lineageTag: 2c5e2ab3-bfa6-5b80-8766-6ff0c349f742
+
+	/// Total sales divided by spending. It counts every sale, not only those advertising may have led to.
+	measure 'Sales per Unit of Advertising' = DIVIDE([Sales], [Ad Spending])
+		lineageTag: 983823d8-c7f2-59d4-b0e5-bdb8d8171f53
+
+		formatStringDefinition = SELECTEDVALUE(Brand[Small Money Format], "#,0.00")
+
+	/// Weeks with under a tenth of the brand's average spending are left out, because dividing by almost nothing gives a meaningless figure.
+	measure 'Sales per Unit by Week' =
+			VAR Typical = CALCULATE([Average Weekly Spending], REMOVEFILTERS('Week'))
+			RETURN
+			    IF([Ad Spending] >= 0.1 * Typical, [Sales per Unit of Advertising])
+		lineageTag: 40e8676f-9196-51e4-85b8-3ba6083d4378
+
+		formatStringDefinition = SELECTEDVALUE(Brand[Small Money Format], "#,0.00")
+
+	column Brand
+		dataType: string
+		isHidden
+		lineageTag: 7eedc081-c10d-5195-9e44-4f2945b182bd
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: dateTime
+		isHidden
+		formatString: mmm d, yyyy
+		lineageTag: cf4be618-5de0-51e5-821b-3e650039b902
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekly Sales'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 4b25ef10-e4db-5577-9e73-ebe6c92975e6
+		summarizeBy: none
+		sourceColumn: Weekly Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekly Orders'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 30ca99ff-c30d-513c-8359-66155309a8f7
+		summarizeBy: none
+		sourceColumn: Weekly Orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekly New Orders'
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 8700d1c1-b166-5bbe-b488-32081f7531ef
+		summarizeBy: none
+		sourceColumn: Weekly New Orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Weekly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/weekly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Kept = Table.SelectColumns(Headers, {"series", "week", "sales", "orders", "new_customer_orders"}),
+				    Renamed = Table.RenameColumns(Kept, {{"series", "Brand"}, {"week", "Week"}, {"sales", "Weekly Sales"}, {"orders", "Weekly Orders"}, {"new_customer_orders", "Weekly New Orders"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Week", type date}, {"Weekly Sales", type number}, {"Weekly Orders", Int64.Type}, {"Weekly New Orders", Int64.Type}}, "en-US")
+				in
+				    Typed
+

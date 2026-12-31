@@ -1,0 +1,32 @@
+/// The five combined channels.
+table Channel
+	lineageTag: 0f03e5a4-f0a4-5f75-a430-c65a45ed2ae4
+
+	column Channel
+		dataType: string
+		isKey
+		lineageTag: 21ffebb2-0584-5b25-a401-182517e1d99a
+		summarizeBy: none
+		sourceColumn: Channel
+		sortByColumn: 'Channel Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2284c7e8-c781-5ec2-9de4-3eb82aba956f
+		summarizeBy: none
+		sourceColumn: Channel Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Channel = m
+		mode: import
+		source =
+				let
+				    Channels = #table(type table [Channel = text, #"Channel Order" = Int64.Type], {{"Search", 1}, {"Shopping and Performance Max", 2}, {"Display and Video", 3}, {"Meta", 4}, {"TikTok", 5}})
+				in
+				    Channels
+

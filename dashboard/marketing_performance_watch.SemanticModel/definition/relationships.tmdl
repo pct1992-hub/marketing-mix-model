@@ -1,0 +1,35 @@
+relationship 9f18828e-b0bb-531f-a329-3330721eeba0
+	fromColumn: Weekly.Brand
+	toColumn: Brand.Brand
+
+relationship 26671e67-9c03-59da-beac-4e454f03bca4
+	fromColumn: Weekly.Week
+	toColumn: Week.Week
+
+relationship c487aba9-a1fc-5dae-8de6-4e9f9e45b62b
+	fromColumn: Spending.Brand
+	toColumn: Brand.Brand
+
+relationship 6b34a894-d1e0-54bc-800b-650308ffaead
+	fromColumn: Spending.Week
+	toColumn: Week.Week
+
+relationship 59f888cb-d9a5-54c3-b045-42bbfe60ccce
+	fromColumn: Spending.Channel
+	toColumn: Channel.Channel
+
+relationship 890bf9f9-0ac5-522c-8087-fc712281d16a
+	fromColumn: Credit.Brand
+	toColumn: Brand.Brand
+
+relationship d15e533c-49d8-56fb-8e2f-b8c1417696c7
+	fromColumn: Checks.Brand
+	toColumn: Brand.Brand
+
+relationship 45adb4fe-517f-5032-8cf8-c428d23dc1c8
+	fromColumn: Backtest.Brand
+	toColumn: Brand.Brand
+
+relationship 5ad478e1-943b-57f2-b1e4-2268b6222b92
+	fromColumn: Reasons.Brand
+	toColumn: Brand.Brand

@@ -1,0 +1,34 @@
+{
+  "name": "MarketingPerformanceWatch.json",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#00B894",
+    "#F2A600",
+    "#EE7FAC",
+    "#008A17",
+    "#6A4CE2",
+    "#A9ADB3"
+  ],
+  "foreground": "#191919",
+  "background": "#FFFFFF",
+  "tableAccent": "#257DE0",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#191919"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#191919"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#191919"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#191919"
+    }
+  }
+}

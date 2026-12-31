@@ -1,0 +1,44 @@
+/// Every Monday from July 22, 2019 to May 20, 2024.
+table Week
+	lineageTag: 6a520a78-e7b8-5c5d-9303-3c9b37e00b95
+
+	column Week
+		dataType: dateTime
+		isKey
+		formatString: mmm d, yyyy
+		lineageTag: 9594c754-ffd4-59ce-9178-691e844efb40
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Start'
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: e142b69f-997f-5216-a2d8-693a2daae2ca
+		summarizeBy: none
+		sourceColumn: Quarter Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 9885552c-e75f-5a81-9af0-36c25caeb015
+		summarizeBy: none
+		sourceColumn: Quarter
+		sortByColumn: 'Quarter Start'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Week = m
+		mode: import
+		source =
+				let
+				    Mondays = List.Dates(#date(2019, 7, 22), 253, #duration(7, 0, 0, 0)),
+				    AsTable = Table.FromList(Mondays, Splitter.SplitByNothing(), type table [Week = date]),
+				    Start = Table.AddColumn(AsTable, "Quarter Start", each Date.StartOfQuarter([Week]), type date),
+				    Label = Table.AddColumn(Start, "Quarter", each Text.From(Date.Year([Week])) & " Q" & Text.From(Date.QuarterOfYear([Week])), type text)
+				in
+				    Label
+

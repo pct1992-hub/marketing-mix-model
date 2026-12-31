@@ -1,0 +1,97 @@
+/// Made-up sales where the true effect of advertising is known.
+table Simulation
+	lineageTag: 8ab469f0-24aa-5be1-9814-520c9abe3362
+
+	measure 'True Share' = CALCULATE(AVERAGE(Simulation[True Value]), Simulation[Channel] = "All Advertising") / 100
+		formatString: 0%
+		lineageTag: f6b0b569-e9a8-5d40-b4f2-63ae7a79449b
+
+	measure 'Credited Share' = CALCULATE(AVERAGE(Simulation[Estimated Value]), Simulation[Channel] = "All Advertising") / 100
+		formatString: 0%
+		lineageTag: 26531b78-b9fc-528d-8a7a-655bc16b6faa
+
+	measure 'Simulation Low' = CALCULATE(AVERAGE(Simulation[Low End]), Simulation[Channel] = "All Advertising") / 100
+		formatString: 0%
+		lineageTag: 4d798607-5edb-5c72-b9eb-ef68a24cba15
+
+	measure 'Simulation High' = CALCULATE(AVERAGE(Simulation[High End]), Simulation[Channel] = "All Advertising") / 100
+		formatString: 0%
+		lineageTag: 10e98754-8cde-50a9-a937-570e41e4b838
+
+	column Case
+		dataType: string
+		lineageTag: 37204bdf-fef6-5367-8914-126f91d4570c
+		summarizeBy: none
+		sourceColumn: Case
+		sortByColumn: 'Case Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 387de9ef-e060-50f1-b99a-704003c0a4fb
+		summarizeBy: none
+		sourceColumn: Case Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: c8d5f823-3cc3-55e7-ae8c-e584bf96b5d1
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'True Value'
+		dataType: double
+		isHidden
+		lineageTag: ca469518-b4f6-5b51-9db7-b3d399f95c17
+		summarizeBy: none
+		sourceColumn: True Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Value'
+		dataType: double
+		isHidden
+		lineageTag: 9fed9f6f-5135-54cd-b13d-6ff241eba0ee
+		summarizeBy: none
+		sourceColumn: Estimated Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Low End'
+		dataType: double
+		isHidden
+		lineageTag: d5a4d366-f929-5eb4-b8c1-43ad7f123af9
+		summarizeBy: none
+		sourceColumn: Low End
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'High End'
+		dataType: double
+		isHidden
+		lineageTag: 912ec1ff-1831-5fb6-8456-d4e62c742b71
+		summarizeBy: none
+		sourceColumn: High End
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Simulation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/simulation.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Order = Table.AddColumn(Headers, "Case Order", each List.PositionOf({"Spending Set at Random", "Spending Follows the Season", "Spending Follows Hidden Demand", "Hidden Demand, Ads Do Nothing"}, [case]) + 1, Int64.Type),
+				    Kept = Table.SelectColumns(Order, {"case", "Case Order", "channel", "true_effect", "estimated_effect", "lower", "upper"}),
+				    Renamed = Table.RenameColumns(Kept, {{"case", "Case"}, {"channel", "Channel"}, {"true_effect", "True Value"}, {"estimated_effect", "Estimated Value"}, {"lower", "Low End"}, {"upper", "High End"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"True Value", type number}, {"Estimated Value", type number}, {"Low End", type number}, {"High End", type number}}, "en-US")
+				in
+				    Typed
+

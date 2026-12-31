@@ -1,0 +1,159 @@
+/// Four checks for each of the 14 tested brands.
+table Checks
+	lineageTag: 26d36b78-c224-55b1-9ce1-8bb8cbf4337e
+
+	measure 'Checks Passed' = IF(NOT ISEMPTY(Checks), SUM(Checks[Passed]) + 0)
+		formatString: 0
+		lineageTag: 859ba843-4618-5d84-bad8-ef70871d1afa
+
+	measure 'Pass All Four' = COUNTROWS(FILTER(VALUES(Checks[Brand]), [Checks Passed] = 4)) + 0
+		formatString: 0
+		lineageTag: 3e63c1dc-fd7f-501b-a087-e5cd7e857882
+
+	measure 'Pass All Four Note' = "The most any brand passes is " & MAXX(VALUES(Checks[Brand]), [Checks Passed]) & "."
+		lineageTag: 246abd74-a503-53c7-88a5-95c921e568c8
+
+	measure 'Checks Passed Text' = IF(HASONEVALUE(Checks[Brand]), [Checks Passed] & " of 4")
+		lineageTag: d6da8b3a-c57e-5f14-9a57-2072b7db7b46
+
+	measure 'Hardest Check' =
+			VAR Counts = ADDCOLUMNS(VALUES(Checks[Check]), "Passing", [Checks Passed])
+			RETURN
+			    MAXX(TOPN(1, Counts, [Passing], ASC, Checks[Check], ASC), Checks[Check])
+		lineageTag: 91e383e0-6dbb-5b99-9f4d-957a4bb31a8a
+
+	measure 'Hardest Check Note' =
+			VAR CheckName = [Hardest Check]
+			RETURN
+			    CALCULATE([Checks Passed], Checks[Check] = CheckName) & " of " & DISTINCTCOUNT(Checks[Brand]) & " brands pass this one."
+		lineageTag: b3cced65-c8d7-55f5-84a9-0800637a8759
+
+	measure 'Error Check' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 1)
+			VAR Tested = COUNTROWS(Marked)
+			VAR Passing = SUMX(Marked, Checks[Passed])
+			VAR Shown = SUMX(Marked, Checks[Check Value])
+			RETURN
+			    IF(Tested = 1, IF(Passing = 1, "✓ ", "✗ ") & FORMAT(Shown, "0""%"""), IF(Tested > 1, Passing & " of " & Tested & " Pass"))
+		lineageTag: e0f1f332-754c-5582-8601-63635d4e9277
+
+	measure 'Credit Check' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 2)
+			VAR Tested = COUNTROWS(Marked)
+			VAR Passing = SUMX(Marked, Checks[Passed])
+			VAR Shown = SUMX(Marked, Checks[Check Value])
+			RETURN
+			    IF(Tested = 1, IF(Passing = 1, "✓ ", "✗ ") & FORMAT(Shown, "0""%"""), IF(Tested > 1, Passing & " of " & Tested & " Pass"))
+		lineageTag: 84b2430f-3d66-5799-bdc2-250b08d287cd
+
+	measure 'Overlap Check' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 3)
+			VAR Tested = COUNTROWS(Marked)
+			VAR Passing = SUMX(Marked, Checks[Passed])
+			VAR Shown = SUMX(Marked, Checks[Check Value])
+			RETURN
+			    IF(Tested = 1, IF(Passing = 1, "✓ ", "✗ ") & FORMAT(Shown, "0.0"), IF(Tested > 1, Passing & " of " & Tested & " Pass"))
+		lineageTag: ea788334-fb1f-5fe8-92db-d61bf6119862
+
+	measure 'Settings Check' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 4)
+			VAR Tested = COUNTROWS(Marked)
+			VAR Passing = SUMX(Marked, Checks[Passed])
+			VAR Shown = SUMX(Marked, Checks[Check Value])
+			RETURN
+			    IF(Tested = 1, IF(Passing = 1, "✓ ", "✗ ") & FORMAT(Shown, "0""%"""), IF(Tested > 1, Passing & " of " & Tested & " Pass"))
+		lineageTag: d424c08e-c16f-5eb1-adba-f114d7fffe8a
+
+	measure 'Error Shade' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 1)
+			RETURN
+			    IF(COUNTROWS(Marked) = 1, IF(SUMX(Marked, Checks[Passed]) = 1, "#DDF3E1", "#FBE3E3"), "#FFFFFF")
+		lineageTag: 3abbb7c0-e454-58d4-b707-6e982736c28e
+
+	measure 'Credit Shade' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 2)
+			RETURN
+			    IF(COUNTROWS(Marked) = 1, IF(SUMX(Marked, Checks[Passed]) = 1, "#DDF3E1", "#FBE3E3"), "#FFFFFF")
+		lineageTag: f2a355df-32a6-5647-9aaa-840d7aae4a8c
+
+	measure 'Overlap Shade' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 3)
+			RETURN
+			    IF(COUNTROWS(Marked) = 1, IF(SUMX(Marked, Checks[Passed]) = 1, "#DDF3E1", "#FBE3E3"), "#FFFFFF")
+		lineageTag: c6293b92-7848-5c4c-bbac-9abd334ac88f
+
+	measure 'Settings Shade' =
+			VAR Marked = CALCULATETABLE(Checks, Checks[Check Order] = 4)
+			RETURN
+			    IF(COUNTROWS(Marked) = 1, IF(SUMX(Marked, Checks[Passed]) = 1, "#DDF3E1", "#FBE3E3"), "#FFFFFF")
+		lineageTag: 11fb0e14-63d9-5a03-bb9b-60b61adc3ff1
+
+	column Brand
+		dataType: string
+		isHidden
+		lineageTag: 18b4dba9-a0c9-5c3b-83d7-0767f2fa2f69
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Check
+		dataType: string
+		lineageTag: 6fe7d2dc-247f-56ac-9705-4117659cc00b
+		summarizeBy: none
+		sourceColumn: Check
+		sortByColumn: 'Check Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0074714e-bcf3-5bde-ab42-c61094a9c871
+		summarizeBy: none
+		sourceColumn: Check Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Check Value'
+		dataType: double
+		isHidden
+		lineageTag: 9456a7c7-3b21-526b-be1b-667007309f34
+		summarizeBy: none
+		sourceColumn: Check Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'What It Takes'
+		dataType: string
+		lineageTag: 0cfe4e28-798c-5da1-9d1c-a022907a3bb3
+		summarizeBy: none
+		sourceColumn: What It Takes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Passed
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45af3d1c-c62e-55b1-a818-2f8213357659
+		summarizeBy: none
+		sourceColumn: Passed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Checks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/checks.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Order = Table.AddColumn(Headers, "Check Order", each List.PositionOf({"Beats the No-Advertising Version", "Credit Adds Up", "Channels Can Be Told Apart", "Results Hold Across Settings"}, [check]) + 1, Int64.Type),
+				    Passed = Table.AddColumn(Order, "Passed", each if Text.Upper([pass]) = "TRUE" then 1 else 0, Int64.Type),
+				    Kept = Table.RemoveColumns(Passed, {"pass"}),
+				    Renamed = Table.RenameColumns(Kept, {{"series", "Brand"}, {"check", "Check"}, {"value", "Check Value"}, {"needed", "What It Takes"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Check Value", type number}}, "en-US")
+				in
+				    Typed
+

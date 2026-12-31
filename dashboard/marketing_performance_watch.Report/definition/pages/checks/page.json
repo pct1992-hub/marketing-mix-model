@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "checks",
+  "displayName": "Which Brands Pass",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F7F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F7F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "checks_table",
+      "target": "checks_reasons",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_reasons",
+      "target": "checks_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_reasons",
+      "target": "checks_backtest",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_backtest",
+      "target": "checks_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_backtest",
+      "target": "checks_reasons",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_table",
+      "target": "checks_tested",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_table",
+      "target": "checks_all_four",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_table",
+      "target": "checks_hardest",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_reasons",
+      "target": "checks_tested",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_reasons",
+      "target": "checks_all_four",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_reasons",
+      "target": "checks_hardest",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_backtest",
+      "target": "checks_tested",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_backtest",
+      "target": "checks_all_four",
+      "type": "NoFilter"
+    },
+    {
+      "source": "checks_backtest",
+      "target": "checks_hardest",
+      "type": "NoFilter"
+    }
+  ]
+}

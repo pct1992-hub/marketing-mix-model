@@ -1,0 +1,103 @@
+/// The last 26 weeks, which each tested brand's model never saw when it was fitted.
+table Backtest
+	lineageTag: 2e294bd5-cdac-58c4-be07-337a11289569
+
+	/// The brand picked in the table. The main brand is shown until one is picked.
+	measure 'Brand on Chart' =
+			VAR One = SELECTEDVALUE(Backtest[Brand])
+			VAR Main = IF("ab0b8d" IN VALUES(Backtest[Brand]), "ab0b8d", MIN(Backtest[Brand]))
+			RETURN
+			    COALESCE(One, Main)
+		lineageTag: 8e7f7336-25f7-58ef-a99d-47c0f7c069e1
+
+	measure Actual =
+			VAR Shown = CALCULATE([Brand on Chart], ALLSELECTED(Backtest[Week]))
+			RETURN
+			    CALCULATE(SUM(Backtest[Actual Sales]), KEEPFILTERS(Backtest[Brand] = Shown), Backtest[Method] = "With Advertising")
+		formatString: #,0
+		lineageTag: 235cbf4d-d7d4-5f0d-a29e-85400ddeece9
+
+	measure 'Forecast with Advertising' =
+			VAR Shown = CALCULATE([Brand on Chart], ALLSELECTED(Backtest[Week]))
+			RETURN
+			    CALCULATE(SUM(Backtest[Forecast Sales]), KEEPFILTERS(Backtest[Brand] = Shown), Backtest[Method] = "With Advertising")
+		formatString: #,0
+		lineageTag: 9e82225c-c83a-54d1-a812-d9b0d8f200fa
+
+	measure 'Forecast without Advertising' =
+			VAR Shown = CALCULATE([Brand on Chart], ALLSELECTED(Backtest[Week]))
+			RETURN
+			    CALCULATE(SUM(Backtest[Forecast Sales]), KEEPFILTERS(Backtest[Brand] = Shown), Backtest[Method] = "Without Advertising")
+		formatString: #,0
+		lineageTag: ce2123b3-09b1-52f3-9b4c-5aa67b385a9a
+
+	measure 'Backtest Title' = "Held-Back Weeks for " & [Brand on Chart] & " (Click a Brand to Change It)"
+		lineageTag: e45a4a69-98d0-5c83-af98-d0f4ef185feb
+
+	measure 'Backtest Note' =
+			VAR Shown = [Brand on Chart]
+			VAR Misses = FILTER(Backtest, Backtest[Brand] = Shown)
+			VAR Style = LOOKUPVALUE(Brand[Money Format], Brand[Brand], Shown)
+			VAR WithAds = AVERAGEX(FILTER(Misses, Backtest[Method] = "With Advertising"), ABS(Backtest[Forecast Sales] - Backtest[Actual Sales]))
+			VAR NoAds = AVERAGEX(FILTER(Misses, Backtest[Method] = "Without Advertising"), ABS(Backtest[Forecast Sales] - Backtest[Actual Sales]))
+			VAR LastYear = AVERAGEX(FILTER(Misses, Backtest[Method] = "Same Week Last Year"), ABS(Backtest[Forecast Sales] - Backtest[Actual Sales]))
+			RETURN
+			    "Average miss: " & FORMAT(WithAds, Style) & " with ads, " & FORMAT(NoAds, Style) & " without, " & FORMAT(LastYear, Style) & " using last year."
+		lineageTag: 83f2cb6f-03af-5030-be46-6488a54d602b
+
+	column Brand
+		dataType: string
+		isHidden
+		lineageTag: ad3b5c94-c594-59fc-8ecf-df80bc4b4280
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Method
+		dataType: string
+		isHidden
+		lineageTag: ca144a55-9397-53fe-8bdd-4fafe5c33337
+		summarizeBy: none
+		sourceColumn: Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: dateTime
+		formatString: mmm d, yyyy
+		lineageTag: 60fc0a3a-6ecc-5156-a6d4-e8d289b1275a
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast Sales'
+		dataType: double
+		isHidden
+		lineageTag: 029aa3e7-c4c8-501f-9870-ae283577ed89
+		summarizeBy: none
+		sourceColumn: Forecast Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Actual Sales'
+		dataType: double
+		isHidden
+		lineageTag: cc046244-4307-5903-9616-f2ffbe5e34bd
+		summarizeBy: none
+		sourceColumn: Actual Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Backtest = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/backtest.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed = Table.RenameColumns(Headers, {{"series", "Brand"}, {"method", "Method"}, {"week", "Week"}, {"forecast", "Forecast Sales"}, {"actual", "Actual Sales"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Week", type date}, {"Forecast Sales", type number}, {"Actual Sales", type number}}, "en-US")
+				in
+				    Typed
+

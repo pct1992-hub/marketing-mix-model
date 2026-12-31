@@ -1,0 +1,5 @@
+/// Where the dashboard reads its tables: the public GitHub repository.
+expression DataAddress = "https://raw.githubusercontent.com/pct1992-hub/marketing-mix-model/main/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 65b65431-6fc8-54c9-8f87-2669b343eb27
+
+	annotation PBI_ResultType = Text

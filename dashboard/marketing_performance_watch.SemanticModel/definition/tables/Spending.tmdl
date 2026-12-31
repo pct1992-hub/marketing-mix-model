@@ -1,0 +1,156 @@
+/// Weekly spending by brand and combined channel. Weeks with no spending have no row.
+table Spending
+	lineageTag: 68b81452-f3cd-54ab-96b2-a11f8666d40b
+
+	/// Blank unless one brand is chosen, so currencies are never added together.
+	measure 'Ad Spending' = IF(HASONEVALUE(Brand[Brand]), IF(NOT ISEMPTY(Weekly), SUM(Spending[Weekly Spending]) + 0))
+		lineageTag: 5ca604bc-0588-5505-8399-c8fc05786f9e
+
+		formatStringDefinition = SELECTEDVALUE(Brand[Money Format], "#,0")
+
+	/// Hides channels the brand never used.
+	measure 'Spending by Channel' =
+			VAR EverUsed = CALCULATE(SUM(Spending[Weekly Spending]), REMOVEFILTERS('Week')) > 0
+			RETURN
+			    IF(EverUsed, [Ad Spending])
+		lineageTag: a0aa73d5-2f0b-5db6-9d8f-8003c4ec4035
+
+		formatStringDefinition = SELECTEDVALUE(Brand[Money Format], "#,0")
+
+	/// Works out each brand's own share first, then averages the brands. No money is added across currencies.
+	measure 'Average Share of Spending' =
+			AVERAGEX(
+			    ADDCOLUMNS(
+			        CALCULATETABLE(VALUES(Brand[Brand]), Brand[Repeats Another Brand] = "No"),
+			        "All Channels", CALCULATE(SUM(Spending[Weekly Spending]), REMOVEFILTERS(Channel)),
+			        "This Channel", CALCULATE(SUM(Spending[Weekly Spending])) + 0
+			    ),
+			    IF([All Channels] > 0, DIVIDE([This Channel], [All Channels]))
+			)
+		formatString: 0%
+		lineageTag: a76ef8b7-674e-5c00-8e84-20e154f64ace
+
+	measure 'Brands Spending' = CALCULATE(DISTINCTCOUNT(Spending[Brand]), Brand[Repeats Another Brand] = "No", REMOVEFILTERS(Channel))
+		formatString: 0
+		lineageTag: ec5d1877-f9e8-5ff1-b55a-28bb01919b21
+
+	measure 'Search Share' = CALCULATE([Average Share of Spending], Channel[Channel] = "Search")
+		formatString: 0%
+		lineageTag: 785eef2c-da2c-5a77-b95e-216b3bf1ad7d
+
+	measure 'Shopping Share' = CALCULATE([Average Share of Spending], Channel[Channel] = "Shopping and Performance Max")
+		formatString: 0%
+		lineageTag: d95ffc62-452e-5cbd-b3cc-a74627ac77ae
+
+	measure 'Display Share' = CALCULATE([Average Share of Spending], Channel[Channel] = "Display and Video")
+		formatString: 0%
+		lineageTag: c350cd2d-be4e-5f4c-86d8-d004157ce7cc
+
+	measure 'Meta Share' = CALCULATE([Average Share of Spending], Channel[Channel] = "Meta")
+		formatString: 0%
+		lineageTag: a9d8e58f-a6fb-5f96-80f2-3795d5d017f9
+
+	measure 'TikTok Share' = CALCULATE([Average Share of Spending], Channel[Channel] = "TikTok")
+		formatString: 0%
+		lineageTag: f5e1f341-9780-5bac-ba12-26ce983a7cf2
+
+	measure 'Search Shade' =
+			VAR Share = [Search Share]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(Share) || Share < 0.05, "#FFFFFF", Share < 0.2, "#EAF3FE", Share < 0.4, "#CCE3FD", Share < 0.6, "#B6D5F8", "#9DC8F7")
+		lineageTag: 0bc63ad4-f686-5609-84da-629cde9e3ce1
+
+	measure 'Shopping Shade' =
+			VAR Share = [Shopping Share]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(Share) || Share < 0.05, "#FFFFFF", Share < 0.2, "#EAF3FE", Share < 0.4, "#CCE3FD", Share < 0.6, "#B6D5F8", "#9DC8F7")
+		lineageTag: 7a126a42-a9bb-5a64-858a-d007ae8ac020
+
+	measure 'Display Shade' =
+			VAR Share = [Display Share]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(Share) || Share < 0.05, "#FFFFFF", Share < 0.2, "#EAF3FE", Share < 0.4, "#CCE3FD", Share < 0.6, "#B6D5F8", "#9DC8F7")
+		lineageTag: 13232a05-b77b-5528-acb3-c93aa5813108
+
+	measure 'Meta Shade' =
+			VAR Share = [Meta Share]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(Share) || Share < 0.05, "#FFFFFF", Share < 0.2, "#EAF3FE", Share < 0.4, "#CCE3FD", Share < 0.6, "#B6D5F8", "#9DC8F7")
+		lineageTag: 26aeb019-567b-561c-b9b9-5d2a82c0bfc6
+
+	measure 'TikTok Shade' =
+			VAR Share = [TikTok Share]
+			RETURN
+			    SWITCH(TRUE(), ISBLANK(Share) || Share < 0.05, "#FFFFFF", Share < 0.2, "#EAF3FE", Share < 0.4, "#CCE3FD", Share < 0.6, "#B6D5F8", "#9DC8F7")
+		lineageTag: 1c97b0cf-322b-5f31-a76b-d50737fb96c1
+
+	measure 'Largest Channel' =
+			VAR Shares = ADDCOLUMNS(VALUES(Channel[Channel]), "Share", [Average Share of Spending])
+			RETURN
+			    MAXX(TOPN(1, Shares, [Share], DESC, Channel[Channel], ASC), Channel[Channel])
+		lineageTag: 1ef4f857-390f-5d46-950c-8cf68bf8657b
+
+	measure 'Largest Channel Note' =
+			VAR ChannelName = [Largest Channel]
+			RETURN
+			    FORMAT(CALCULATE([Average Share of Spending], Channel[Channel] = ChannelName), "0%") & " of spending for the average brand."
+		lineageTag: 9e366cbb-e7b6-548b-858b-4d1a4af99f54
+
+	measure 'Channels Note' = "Counts channels with 5% or more of spending."
+		lineageTag: 827a0e54-df4b-5a3e-8505-03e863c27f37
+
+	column Brand
+		dataType: string
+		isHidden
+		lineageTag: db2adeb5-1fa4-5464-a3e1-2cadba7b2ecb
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: dateTime
+		isHidden
+		formatString: mmm d, yyyy
+		lineageTag: e28c559d-65dc-586a-9982-6a938e39dbd7
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: 33e15908-cdd3-50ef-bfaa-8f7d7dd2b98d
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekly Spending'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 4687d3db-b1eb-5b70-954c-6972b59dd4cc
+		summarizeBy: none
+		sourceColumn: Weekly Spending
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Spending = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/weekly.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Money = {"google_paid_search", "google_shopping", "google_pmax", "google_display", "google_video", "meta_facebook", "meta_instagram", "meta_other", "tiktok"},
+				    Kept = Table.SelectColumns(Headers, {"series", "week"} & Money),
+				    Typed = Table.TransformColumnTypes(Kept, {{"week", type date}} & List.Transform(Money, each {_, type number}), "en-US"),
+				    Long = Table.UnpivotOtherColumns(Typed, {"series", "week"}, "column", "Weekly Spending"),
+				    Spent = Table.SelectRows(Long, each [Weekly Spending] > 0),
+				    Combined = Table.AddColumn(Spent, "Channel", each if [column] = "google_paid_search" then "Search" else if [column] = "google_shopping" or [column] = "google_pmax" then "Shopping and Performance Max" else if [column] = "google_display" or [column] = "google_video" then "Display and Video" else if [column] = "tiktok" then "TikTok" else "Meta", type text),
+				    Grouped = Table.Group(Combined, {"series", "week", "Channel"}, {{"Weekly Spending", each List.Sum([Weekly Spending]), type number}}),
+				    Renamed = Table.RenameColumns(Grouped, {{"series", "Brand"}, {"week", "Week"}})
+				in
+				    Renamed
+

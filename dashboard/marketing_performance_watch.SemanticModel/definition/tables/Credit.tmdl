@@ -1,0 +1,147 @@
+/// What the model credits each channel with, for the 14 tested brands. Shares are percentages of sales.
+table Credit
+	lineageTag: 03d2789b-6936-5eef-8b9c-a543ad20ca51
+
+	measure 'Share of Spending' = IF(HASONEVALUE(Credit[Brand]), IF(HASONEVALUE(Credit[Channel Credited]), SUM(Credit[Share of Spending Value])))
+		formatString: 0%
+		lineageTag: a05c3cb8-11f7-518a-bffb-44cd8be895d4
+
+	/// The share of sales the model credits to a channel.
+	measure 'Share of Sales Credited' = IF(HASONEVALUE(Credit[Brand]), IF(HASONEVALUE(Credit[Channel Credited]), SUM(Credit[Share of Sales Value])))
+		formatString: 0%
+		lineageTag: 27e82d4a-9260-558d-b235-bd503434c41c
+
+	measure 'Credit Low' = IF(HASONEVALUE(Credit[Brand]), IF(HASONEVALUE(Credit[Channel Credited]), SUM(Credit[Low Value])))
+		formatString: 0%
+		lineageTag: 90d3d8ad-33a4-58b8-b878-1de7bfe17984
+
+	measure 'Credit High' = IF(HASONEVALUE(Credit[Brand]), IF(HASONEVALUE(Credit[Channel Credited]), SUM(Credit[High Value])))
+		formatString: 0%
+		lineageTag: be64ccc8-19a1-5c5b-acf3-6c3a3cb235ab
+
+	measure 'Credit Range' = IF(NOT ISBLANK([Share of Sales Credited]), FORMAT([Credit Low], "0%") & " to " & FORMAT([Credit High], "0%"))
+		lineageTag: c7f85ea5-1758-5222-a7ed-4779594774a2
+
+	measure 'Total Credited' = CALCULATE([Share of Sales Credited], Credit[Channel Credited] = "All Advertising")
+		formatString: 0%
+		lineageTag: 2ba2920c-97e4-5411-9a7a-26c7eeaffb82
+
+	measure 'Total Credited Low' = CALCULATE([Credit Low], Credit[Channel Credited] = "All Advertising")
+		formatString: 0%
+		lineageTag: 13db1799-8e7a-5b23-93f6-99a1f15b5220
+
+	measure 'Total Credited High' = CALCULATE([Credit High], Credit[Channel Credited] = "All Advertising")
+		formatString: 0%
+		lineageTag: 34c4c505-6262-5c6e-9ec6-24a842393699
+
+	measure 'Total Credited Color' = IF([Total Credited] > 1, "#F47230", "#257DE0")
+		lineageTag: e7609972-6119-52cd-908c-f2553ab4490b
+
+	measure 'Total Credited Note' = "90% range: " & FORMAT([Total Credited Low], "0%") & " to " & FORMAT([Total Credited High], "0%")
+		lineageTag: f42e6d64-2a18-5166-9c52-1cdbf7d9df75
+
+	measure 'Credit Possible' =
+			VAR AddsUp = CALCULATE(SUM(Checks[Passed]), Checks[Check Order] = 2)
+			RETURN
+			    IF([Total Credited] > 1 || AddsUp = 0, "No", IF([Total Credited High] > 1, "Maybe", "Yes"))
+		lineageTag: e2a7ded8-15c7-56f8-9bc3-617cd3680b8b
+
+	measure 'Credit Possible Note' =
+			VAR Lowest = CALCULATE(MIN(Credit[Share of Sales Value]), Credit[Channel Credited] <> "All Advertising")
+			VAR AddsUp = CALCULATE(SUM(Checks[Passed]), Checks[Check Order] = 2)
+			RETURN
+			    IF([Total Credited] > 1, "Advertising can't account for more than 100% of sales.", IF(Lowest < 0, "One channel is credited with less than nothing.", IF(AddsUp = 0, "Sales without advertising fall below zero in some weeks.", IF([Total Credited High] > 1, "The estimate is under 100%, but the range goes past it.", "The estimate and its range are both under 100%."))))
+		lineageTag: b5ec429b-0a72-5594-956c-af896780c84c
+
+	measure 'Credit Method' = IF(SELECTEDVALUE(Credit[Method]) = "Bayesian", "Bayesian", "Resampling")
+		lineageTag: 6b908b5c-3c00-519f-a918-a8a6eaae2cad
+
+	measure 'Credit Method Note' = IF(SELECTEDVALUE(Credit[Method]) = "Bayesian", "Slower version. The faster one credits 59%.", "Faster version, refitted 1,000 times.")
+		lineageTag: 3d8bb2f8-2f8f-5c74-b1b0-3795cc702fab
+
+	column Brand
+		dataType: string
+		isHidden
+		lineageTag: 1b2975e3-f314-51e0-ab12-98f3d43afb07
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Channel Credited'
+		dataType: string
+		lineageTag: 91be875c-1ed5-5997-8e8d-157357299d87
+		summarizeBy: none
+		sourceColumn: Channel Credited
+		sortByColumn: 'Credit Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45ed46ee-f5f1-57bc-ae57-2cca115ee3a1
+		summarizeBy: none
+		sourceColumn: Credit Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Method
+		dataType: string
+		isHidden
+		lineageTag: a78c091a-0f08-555c-aca9-4bc965fe7092
+		summarizeBy: none
+		sourceColumn: Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Share of Spending Value'
+		dataType: double
+		isHidden
+		lineageTag: 36053c19-e607-50a8-8119-d44fbd38fec3
+		summarizeBy: none
+		sourceColumn: Share of Spending Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Share of Sales Value'
+		dataType: double
+		isHidden
+		lineageTag: 9f3ffbca-cccd-5c8e-870b-3f47b00f398d
+		summarizeBy: none
+		sourceColumn: Share of Sales Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Low Value'
+		dataType: double
+		isHidden
+		lineageTag: 6096eb6e-8e0e-53fd-9334-b602fd98f610
+		summarizeBy: none
+		sourceColumn: Low Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'High Value'
+		dataType: double
+		isHidden
+		lineageTag: 3f4b3aae-68f7-57f4-b57a-59af09ebb4f1
+		summarizeBy: none
+		sourceColumn: High Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Credit = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/credit.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Order = Table.AddColumn(Headers, "Credit Order", each List.PositionOf({"Search", "Shopping and Performance Max", "Display and Video", "Meta", "TikTok", "All Advertising"}, [channel]) + 1, Int64.Type),
+				    Renamed = Table.RenameColumns(Order, {{"series", "Brand"}, {"channel", "Channel Credited"}, {"method", "Method"}, {"share_of_spending", "Share of Spending Value"}, {"share_of_sales", "Share of Sales Value"}, {"lower", "Low Value"}, {"upper", "High Value"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Share of Spending Value", type number}, {"Share of Sales Value", type number}, {"Low Value", type number}, {"High Value", type number}}, "en-US"),
+				    Percent = Table.TransformColumns(Typed, {{"Share of Spending Value", each _ / 100, type number}, {"Share of Sales Value", each _ / 100, type number}, {"Low Value", each _ / 100, type number}, {"High Value", each _ / 100, type number}})
+				in
+				    Percent
+

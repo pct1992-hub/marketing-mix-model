@@ -1,0 +1,44 @@
+/// Why brands were left out. A brand can have more than one reason.
+table Reasons
+	lineageTag: b84a099a-d8a6-58fa-b35d-1df7503b2b5c
+
+	measure 'Brands Left Out' = CALCULATE(DISTINCTCOUNT(Reasons[Brand]), Brand[Tested] = "No")
+		formatString: 0
+		lineageTag: cb8cdb8a-a933-577b-b206-263748b6a3c6
+
+	measure 'Reasons Title' = "Why " & (CALCULATE(DISTINCTCOUNT(Brand[Brand]), Brand[Tested] = "No") + 0) & " Brands Were Left Out (Some for Several Reasons)"
+		lineageTag: 906b46ac-1461-5d1a-bf07-b908412d52af
+
+	column Brand
+		dataType: string
+		isHidden
+		lineageTag: 9fd826bd-09e2-5394-a3b4-fa1299f0c2b8
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: cc7a2d0c-d64e-50f1-96b0-e26a493cf56b
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reasons = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/fitness.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    LeftOut = Table.SelectRows(Headers, each [grouping] = "C" and [reason] <> "" and [reason] <> "NA"),
+				    Kept = Table.SelectColumns(LeftOut, {"series", "reason"}),
+				    Split = Table.ExpandListColumn(Table.TransformColumns(Kept, {{"reason", Splitter.SplitTextByDelimiter("; ", QuoteStyle.None), type list}}), "reason"),
+				    Real = Table.SelectRows(Split, each [reason] <> "Two channels in use"),
+				    Names = Table.ReplaceValue(Table.ReplaceValue(Table.ReplaceValue(Table.ReplaceValue(Table.ReplaceValue(Table.ReplaceValue(Table.ReplaceValue(Real, "Break of eight weeks or more", "Long Break in Spending", Replacer.ReplaceValue, {"reason"}), "Under 104 weeks", "Under 104 Weeks", Replacer.ReplaceValue, {"reason"}), "One channel in use", "One Channel in Use", Replacer.ReplaceValue, {"reason"}), "Branded search clicks jump fivefold", "Tracking Change", Replacer.ReplaceValue, {"reason"}), "Repeats another brand", "Repeats Another Brand", Replacer.ReplaceValue, {"reason"}), "Overlap of 5 or more", "Channels Move Together", Replacer.ReplaceValue, {"reason"}), "Impossible order counts", "Impossible Order Counts", Replacer.ReplaceValue, {"reason"}),
+				    Renamed = Table.RenameColumns(Names, {{"series", "Brand"}, {"reason", "Reason"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Reason", type text}})
+				in
+				    Typed
+

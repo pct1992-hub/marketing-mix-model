@@ -1,0 +1,169 @@
+/// One row for each of the 93 anonymous brands, using the combined channels.
+table Brand
+	lineageTag: cb8942e4-6d65-5b73-bf65-6357519b42c5
+
+	measure Brands = DISTINCTCOUNT(Brand[Brand]) + 0
+		formatString: 0
+		lineageTag: 56342a99-85d1-5596-a81d-d1d445aaddc8
+
+	/// Leaves out four brands that repeat another brand's sales.
+	measure 'Brands Compared' = CALCULATE(DISTINCTCOUNT(Brand[Brand]), Brand[Repeats Another Brand] = "No") + 0
+		formatString: 0
+		lineageTag: 2bca7e23-c228-5a7b-984a-5b52ac57015e
+
+	measure 'Average Channels in Use' = CALCULATE(AVERAGE(Brand[Channels]), Brand[Repeats Another Brand] = "No")
+		formatString: 0.0
+		lineageTag: 4575f0d3-e236-5ec8-adec-375d21775b70
+
+	measure 'Brands Tested' = CALCULATE(DISTINCTCOUNT(Brand[Brand]), Brand[Tested] = "Yes") + 0
+		formatString: 0
+		lineageTag: 6f96e49b-ba31-52f0-91a0-e3c23a6001d3
+
+	measure 'Brands Tested Text' = [Brands Tested] & " of " & [Brands]
+		lineageTag: a75e5b9a-7703-5ef3-9852-48c5634ddd59
+
+	measure 'Brands Shown Note' = "Leaves out four that repeat another brand."
+		lineageTag: da67385b-9eb7-5e17-9288-e2dfe9e2c1e2
+
+	measure 'Test Status' = IF(HASONEVALUE(Brand[Brand]), IF(SELECTEDVALUE(Brand[Tested]) = "Yes", "Passes " & [Checks Passed] & " of 4", "Not Tested"), "Choose a Brand")
+		lineageTag: f1c5e2f8-3f5e-5af1-9f7a-406e02578bb5
+
+	measure 'Test Status Note' =
+			IF(
+			    HASONEVALUE(Brand[Brand]),
+			    IF(SELECTEDVALUE(Brand[Tested]) = "Yes", "See Which Brands Pass for each check.", SELECTEDVALUE(Brand[Why It Was Left Out]) & "."),
+			    ""
+			)
+		lineageTag: b00093dc-5c1c-5454-8b60-25537a44befc
+
+	measure 'Spending Title' = "Advertising Spending by Week and Channel"
+		lineageTag: a0887cf2-910e-5c7f-957c-4028e701169f
+
+	measure 'Return Title' = "Sales per " & SELECTEDVALUE(Brand[Money Unit], "Dollar") & " of Advertising"
+		lineageTag: a4638918-c1f6-5166-bb17-5225353b3773
+
+	measure 'Return Chart Title' = "Sales per " & SELECTEDVALUE(Brand[Money Unit], "Dollar") & " of Advertising by Week"
+		lineageTag: 6189124c-5376-5a97-a0ac-93e7e140bbf2
+
+	column Brand
+		dataType: string
+		isKey
+		lineageTag: 2b711396-4f26-5836-ac5a-9e9887522fab
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Brand Name'
+		dataType: string
+		lineageTag: 290578b4-5723-5c68-81ad-40f6ac6819f7
+		summarizeBy: none
+		sourceColumn: Brand Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 5dc48d34-b44c-5946-b39c-c58afc4303ab
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		isHidden
+		lineageTag: 7d1d7d93-3b5d-56f2-be84-92e45eea3d1f
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Money Unit'
+		dataType: string
+		isHidden
+		lineageTag: 07f0e926-3c4a-5020-b773-6a2120e8740b
+		summarizeBy: none
+		sourceColumn: Money Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Money Format'
+		dataType: string
+		isHidden
+		lineageTag: 7d119b5f-f142-54e0-b1ca-1397eea06653
+		summarizeBy: none
+		sourceColumn: Money Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Small Money Format'
+		dataType: string
+		isHidden
+		lineageTag: bcbc5584-de5d-5a89-a6c5-dd45c140ad35
+		summarizeBy: none
+		sourceColumn: Small Money Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weeks
+		dataType: int64
+		formatString: 0
+		lineageTag: 69f9c232-06be-5a98-8b1c-b245609d8fe9
+		summarizeBy: none
+		sourceColumn: Weeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channels
+		dataType: int64
+		formatString: 0
+		lineageTag: 17b07e9b-41b1-5834-83cb-aa394b54c54b
+		summarizeBy: none
+		sourceColumn: Channels
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tested
+		dataType: string
+		lineageTag: 809d372d-91a2-557d-87fe-e180ee686c7a
+		summarizeBy: none
+		sourceColumn: Tested
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Repeats Another Brand'
+		dataType: string
+		lineageTag: cddbdb78-1d92-5232-b7e2-028d87b23d95
+		summarizeBy: none
+		sourceColumn: Repeats Another Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Why It Was Left Out'
+		dataType: string
+		lineageTag: 14135d9d-88d4-570b-b991-dfb744729c48
+		summarizeBy: none
+		sourceColumn: Why It Was Left Out
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Brand = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataAddress & "data/processed/fitness.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Final = Table.SelectRows(Headers, each [grouping] = "C"),
+				    Money = #table(type table [currency = text, #"Money Unit" = text, #"Money Format" = text, #"Small Money Format" = text], {{"USD", "Dollar", "\$#,0", "\$#,0.00"}, {"GBP", "Pound", "£#,0", "£#,0.00"}, {"EUR", "Euro", "€#,0", "€#,0.00"}, {"AUD", "Dollar", """AUD ""#,0", """AUD ""#,0.00"}, {"NZD", "Dollar", """NZD ""#,0", """NZD ""#,0.00"}, {"JPY", "Yen", "¥#,0", "¥#,0.00"}, {"CLP", "Peso", """CLP ""#,0", """CLP ""#,0.00"}, {"DKK", "Krone", """DKK ""#,0", """DKK ""#,0.00"}, {"ZAR", "Rand", """ZAR ""#,0", """ZAR ""#,0.00"}}),
+				    Joined = Table.ExpandTableColumn(Table.NestedJoin(Final, {"currency"}, Money, {"currency"}, "Money", JoinKind.LeftOuter), "Money", {"Money Unit", "Money Format", "Small Money Format"}),
+				    Category = Table.AddColumn(Joined, "Category", each if [category] = "" or [category] = "NA" then "Not Listed" else [category], type text),
+				    Named = Table.AddColumn(Category, "Brand Name", each [series] & ": " & [Category] & ", " & [currency], type text),
+				    Tested = Table.AddColumn(Named, "Tested", each if Text.Lower(Text.Start([qualifies_two], 1)) = "t" then "Yes" else "No", type text),
+				    Repeats = Table.AddColumn(Tested, "Repeats Another Brand", each if Text.Lower(Text.Start([independent], 1)) = "t" then "No" else "Yes", type text),
+				    Kept = Table.TransformColumns(Table.SelectColumns(Repeats, {"series", "Brand Name", "Category", "currency", "Money Unit", "Money Format", "Small Money Format", "weeks", "channels", "Tested", "Repeats Another Brand", "reason"}), {{"reason", each Text.Combine(List.RemoveItems(Text.Split(_, "; "), {"Two channels in use"}), "; "), type text}}),
+				    Renamed = Table.RenameColumns(Kept, {{"series", "Brand"}, {"currency", "Currency"}, {"weeks", "Weeks"}, {"channels", "Channels"}, {"reason", "Why It Was Left Out"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Weeks", Int64.Type}, {"Channels", Int64.Type}}, "en-US")
+				in
+				    Typed
+

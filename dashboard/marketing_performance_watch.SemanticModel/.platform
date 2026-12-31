@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Marketing Performance Watch"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "28d2770b-cd16-52b0-97d0-35203f8eea89"
+  }
+}
