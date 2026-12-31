@@ -1,0 +1,32 @@
+/* Marketing Budget Planner. Author: Peter Thompson */
+body { color: #191919; background: #f7f7f8; }
+h2 { font-size: 1.2rem; font-weight: 650; margin: 0 0 .35rem; }
+h3 { font-size: .95rem; font-weight: 600; margin: 0; }
+.tab-content { max-width: 1280px; margin: 0 auto; padding: 1rem; }
+.warning { background: #fff6e0; border-left: 5px solid #b87900; border-radius: 6px; padding: .9rem 1.1rem; margin-bottom: 1rem; }
+.warning p { margin: 0 0 .3rem; }
+.help, .note { color: #595959; font-size: .87rem; }
+.sidebar .help { margin: -.6rem 0 .5rem; }
+.sidebar h2 + .help { margin-top: 0; }
+#total { font-weight: 600; margin-bottom: .8rem; }
+.stats + .card { margin-top: .4rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: .6rem; }
+.stats:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.under { margin-bottom: 1rem; }
+.card-body { gap: .4rem; }
+.stat { margin: 0; }
+.big { font-size: 1.75rem; font-weight: 650; line-height: 1.25; }
+.scroll { overflow-x: auto; }
+.phone { display: none; }
+.table { margin-bottom: .5rem; font-variant-numeric: tabular-nums; }
+.read { color: #191919; min-height: 1.5em; font-size: .95rem; }
+.result { font-weight: 650; font-size: 1.1rem; }
+.checks { display: grid; gap: .6rem; }
+.check { display: grid; grid-template-columns: 5.2rem 1fr; gap: .8rem; padding: .75rem .9rem; border: 1px solid #dcdcdc; border-left-width: 5px; border-radius: 6px; background: #fff; }
+.check p { margin: .15rem 0 0; }
+.check .verdict { font-weight: 650; }
+.pass { border-left-color: #008a17; } .pass .verdict { color: #00700f; }
+.fail { border-left-color: #c62f30; } .fail .verdict { color: #b02425; }
+footer { max-width: 1280px; margin: 0 auto; padding: 1rem 1.2rem 2rem; color: #595959; font-size: .85rem; }
+footer p { margin: 0 0 .35rem; }
+@media (max-width: 600px) { .phone { display: block; } .wide table { min-width: 620px; } .stats:has(> :nth-child(4)) { grid-template-columns: 1fr; } .check { grid-template-columns: 1fr; gap: .2rem; } .tab-content { padding: .6rem; } }
