@@ -5,3 +5,6 @@ data/raw/
 
 # Saved model fits (rebuilt by R/07_bayesian.R)
 models/
+
+# Power BI cache and local settings
+.pbi/

@@ -1,0 +1,57 @@
+"series","check","value","needed","pass"
+"2b15ee","Beats the No-Advertising Version",25.0566948472799,"5% or more, and better than last year",TRUE
+"fd215d","Beats the No-Advertising Version",-270.3223132273,"5% or more, and better than last year",FALSE
+"b01972","Beats the No-Advertising Version",43.9913174774906,"5% or more, and better than last year",TRUE
+"ab0b8d","Beats the No-Advertising Version",-9.09727112053511,"5% or more, and better than last year",FALSE
+"d0f788","Beats the No-Advertising Version",-0.979646180797178,"5% or more, and better than last year",FALSE
+"ff5c2c","Beats the No-Advertising Version",8.38659486932314,"5% or more, and better than last year",TRUE
+"5488b0","Beats the No-Advertising Version",-18.6616172668574,"5% or more, and better than last year",FALSE
+"32cdd7","Beats the No-Advertising Version",47.8664002243624,"5% or more, and better than last year",TRUE
+"246b6e","Beats the No-Advertising Version",8.26084517994367,"5% or more, and better than last year",TRUE
+"72a86a","Beats the No-Advertising Version",69.6328837247183,"5% or more, and better than last year",TRUE
+"09113a","Beats the No-Advertising Version",3.43463393982022,"5% or more, and better than last year",FALSE
+"f7e5ba","Beats the No-Advertising Version",34.6574496263948,"5% or more, and better than last year",FALSE
+"a085f3","Beats the No-Advertising Version",-26.5583798208053,"5% or more, and better than last year",FALSE
+"4a762f","Beats the No-Advertising Version",65.4522483882881,"5% or more, and better than last year",FALSE
+"2b15ee","Credit Adds Up",156.123213062556,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"fd215d","Credit Adds Up",46.2357140335432,"Under 100%, no channel below zero, and sales without ads above zero every week",TRUE
+"b01972","Credit Adds Up",200.175356077751,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"ab0b8d","Credit Adds Up",58.8302496819972,"Under 100%, no channel below zero, and sales without ads above zero every week",TRUE
+"d0f788","Credit Adds Up",100.178538253169,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"ff5c2c","Credit Adds Up",76.5778213982732,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"5488b0","Credit Adds Up",223.962035862782,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"32cdd7","Credit Adds Up",178.631087954485,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"246b6e","Credit Adds Up",72.370702916226,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"72a86a","Credit Adds Up",124.810230556918,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"09113a","Credit Adds Up",58.7455012238704,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"f7e5ba","Credit Adds Up",130.240827388531,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"a085f3","Credit Adds Up",138.574070901466,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"4a762f","Credit Adds Up",105.827697719389,"Under 100%, no channel below zero, and sales without ads above zero every week",FALSE
+"2b15ee","Channels Can Be Told Apart",1.81,"Under 5",TRUE
+"fd215d","Channels Can Be Told Apart",1.63,"Under 5",TRUE
+"b01972","Channels Can Be Told Apart",1.91,"Under 5",TRUE
+"ab0b8d","Channels Can Be Told Apart",2.56,"Under 5",TRUE
+"d0f788","Channels Can Be Told Apart",2.2,"Under 5",TRUE
+"ff5c2c","Channels Can Be Told Apart",1.61,"Under 5",TRUE
+"5488b0","Channels Can Be Told Apart",2.06,"Under 5",TRUE
+"32cdd7","Channels Can Be Told Apart",4.77,"Under 5",TRUE
+"246b6e","Channels Can Be Told Apart",5.34,"Under 5",FALSE
+"72a86a","Channels Can Be Told Apart",7.79,"Under 5",FALSE
+"09113a","Channels Can Be Told Apart",1.77,"Under 5",TRUE
+"f7e5ba","Channels Can Be Told Apart",9.01,"Under 5",FALSE
+"a085f3","Channels Can Be Told Apart",5.49,"Under 5",FALSE
+"4a762f","Channels Can Be Told Apart",7.44,"Under 5",FALSE
+"2b15ee","Results Hold Across Settings",100,"80% or more",TRUE
+"fd215d","Results Hold Across Settings",100,"80% or more",TRUE
+"b01972","Results Hold Across Settings",85,"80% or more",TRUE
+"ab0b8d","Results Hold Across Settings",78.3333333333333,"80% or more",FALSE
+"d0f788","Results Hold Across Settings",100,"80% or more",TRUE
+"ff5c2c","Results Hold Across Settings",75.8333333333333,"80% or more",FALSE
+"5488b0","Results Hold Across Settings",100,"80% or more",TRUE
+"32cdd7","Results Hold Across Settings",64.1666666666667,"80% or more",FALSE
+"246b6e","Results Hold Across Settings",100,"80% or more",TRUE
+"72a86a","Results Hold Across Settings",50.8333333333333,"80% or more",FALSE
+"09113a","Results Hold Across Settings",75,"80% or more",FALSE
+"f7e5ba","Results Hold Across Settings",94.1666666666667,"80% or more",TRUE
+"a085f3","Results Hold Across Settings",100,"80% or more",TRUE
+"4a762f","Results Hold Across Settings",75,"80% or more",FALSE

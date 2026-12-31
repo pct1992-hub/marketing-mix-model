@@ -1,0 +1,280 @@
+grouping,series,category,currency,first_week,last_week,weeks,median_weekly_orders,channels,channel_list,highest_overlap,overlap_with_calendar,longest_quiet_run,branded_search_break,impossible_day,independent,qualifies_two,qualifies_three,reason
+A,04769d,Beauty & Fitness,USD,2022-08-01,2023-12-11,72,278,3,"Google Paid Search, Google Performance Max, Meta Facebook",1.69,,26,t,f,t,f,f,Under 104 weeks; Break of eight weeks or more; Branded search clicks jump fivefold
+A,058b38,,GBP,2022-04-04,2023-06-19,64,935,2,"Google Performance Max, Meta Facebook",1.06,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,069f2d,,EUR,2022-12-12,2024-04-01,69,406,2,"Google Performance Max, Meta Facebook",2.57,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,074c74,Health,GBP,2021-09-27,2024-05-13,138,138,3,"Google Paid Search, Google Performance Max, Meta Facebook",1.72,,71,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,088510,Home & Garden,GBP,2019-12-30,2023-06-12,181,146,3,"Google Paid Search, Google Shopping, Meta Facebook",1.68,,20,f,f,t,f,f,Break of eight weeks or more
+A,09113a,Apparel,USD,2020-06-15,2024-05-20,206,715.5,2,"Google Performance Max, Meta Facebook",1.01,,108,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,098228,Home & Garden,GBP,2020-09-07,2024-05-20,194,103.5,3,"Google Paid Search, Google Performance Max, Google Shopping",3.26,,83,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,0a2075,Food & Drink,GBP,2020-08-17,2023-06-19,149,182,2,"Google Paid Search, Meta Facebook",1.63,,103,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,0ae600,,GBP,2022-05-02,2024-05-20,108,227,2,"Google Performance Max, Google Shopping",1.19,,18,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,0b0770,Health,GBP,2021-01-04,2023-01-23,108,111,4,"Google Paid Search, Google Shopping, Meta Facebook, Meta Instagram",2.11,,98,f,f,t,f,f,Break of eight weeks or more
+A,0d1fc3,Beauty & Fitness,GBP,2019-07-22,2022-11-14,174,2109,2,"Google Paid Search, Google Shopping",1.12,,10,t,f,f,f,f,Repeats another brand; Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,0e2793,Health,JPY,2021-10-18,2023-12-11,113,2867,2,"Google Paid Search, Google Shopping",1.50,,10,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,11c423,Sports,AUD,2022-01-17,2024-05-20,123,243,2,"Google Performance Max, Meta Facebook",2.82,,14,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,15381c,,EUR,2023-02-13,2024-05-06,65,461,2,"Google Paid Search, Google Performance Max",1.96,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,1d2a1c,Home & Garden,GBP,2022-06-06,2023-09-11,67,3810,5,"Google Paid Search, Google Performance Max, Google Shopping, Meta Facebook, Meta Instagram",10.07,,4,t,f,t,f,f,Under 104 weeks; Overlap of 5 or more; Branded search clicks jump fivefold
+A,1f9e72,Home & Garden,EUR,2020-02-03,2023-08-28,187,482,2,"Google Shopping, Meta Facebook",1.30,,136,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,200b40,Toys & Hobbies,GBP,2020-06-01,2024-02-19,195,1498,2,"Google Paid Search, Google Shopping",2.11,,107,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,2467db,Home & Garden,GBP,2021-04-12,2024-04-01,156,616.5,3,"Google Paid Search, Google Performance Max, Meta Facebook",1.99,,83,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,246b6e,Arts & Entertainment,GBP,2022-04-18,2024-05-13,109,795,2,"Google Performance Max, Meta Facebook",1.24,,5,f,f,t,t,f,Two channels in use
+A,258af1,Apparel,GBP,2020-04-27,2023-01-23,144,1033.5,3,"Google Paid Search, Google Shopping, Meta Facebook",1.68,,66,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,265fb7,Beauty & Fitness,USD,2022-04-04,2023-06-19,64,120.5,2,"Meta Facebook, Meta Instagram",1.19,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,2a3889,Home & Garden,GBP,2020-04-27,2021-08-30,71,248,3,"Google Paid Search, Google Shopping, Google Video",5.47,,24,t,f,t,f,f,Under 104 weeks; Overlap of 5 or more; Break of eight weeks or more; Branded search clicks jump fivefold
+A,2b15ee,Apparel,USD,2020-02-10,2024-05-20,224,74.5,2,"Google Shopping, Meta Facebook",1.00,,135,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,2eba9f,Safety & Survival,USD,2023-02-13,2024-05-06,65,68,2,"Google Performance Max, Meta Facebook",1.01,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,32519c,Business & Industrial,GBP,2021-01-25,2022-12-12,99,78,2,"Google Paid Search, Google Shopping",1.10,,63,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+A,32cdd7,,GBP,2022-02-21,2024-05-20,118,1446,2,"Google Performance Max, Meta Facebook",3.69,,61,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,33e0bf,Food & Drink,GBP,2021-08-02,2024-05-13,146,1764.5,2,"Meta Facebook, Meta Instagram",1.07,,70,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,35249e,Beauty & Fitness,GBP,2021-05-10,2023-05-01,104,1226.5,2,"Google Paid Search, Meta Facebook",1.97,,62,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,3b2d18,,AUD,2022-09-12,2024-05-20,89,302,3,"Google Performance Max, Meta Facebook, Meta Instagram",1.77,,0,f,f,t,f,f,Under 104 weeks
+A,3ddd83,Travel,GBP,2021-03-22,2024-05-20,166,72,3,"Google Paid Search, Google Shopping, Meta Facebook",1.37,,23,f,f,t,f,f,Break of eight weeks or more
+A,3f4463,Pets & Animals,GBP,2023-03-06,2024-05-20,64,203,2,"Google Paid Search, Google Performance Max",1.01,,13,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+A,3fb90b,Apparel,GBP,2019-10-28,2023-02-27,175,1344,3,"Google Paid Search, Google Shopping, Meta Facebook",1.26,,143,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,429c8d,Business & Industrial,GBP,2021-01-18,2024-05-13,174,4359,2,"Google Performance Max, Google Shopping",1.00,,80,f,f,f,f,f,Repeats another brand; Two channels in use; Break of eight weeks or more
+A,454371,Health,USD,2022-01-03,2024-05-06,123,362,1,Meta Facebook,1.00,,1,f,f,t,f,f,One channel in use
+A,466958,,USD,2022-12-26,2024-05-20,74,8172.5,2,"Google Performance Max, Meta Facebook",2.79,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,49770c,Apparel,GBP,2022-05-23,2024-05-06,103,623,2,"Google Paid Search, Google Performance Max",2.68,,1,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,4a762f,Apparel,USD,2021-08-02,2024-05-13,146,871.5,4,"Google Paid Search, Google Performance Max, Meta Facebook, Meta Instagram",4.82,,51,f,f,t,f,f,Break of eight weeks or more
+A,4b0d65,Beauty & Fitness,USD,2021-05-31,2023-06-19,108,456,2,"Google Shopping, Meta Facebook",1.41,,16,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,4ff06c,,GBP,2022-09-19,2024-05-20,88,60,2,"Google Performance Max, Meta Facebook",1.94,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,5488b0,Apparel,CLP,2021-11-29,2024-05-20,130,992,3,"Google Performance Max, Meta Facebook, Meta Instagram",1.79,,24,f,f,t,f,f,Break of eight weeks or more
+A,54e100,Business & Industrial,GBP,2020-04-13,2023-01-30,147,362,2,"Google Paid Search, Google Shopping",1.02,,97,f,f,f,f,f,Repeats another brand; Two channels in use; Break of eight weeks or more
+A,560f5c,Apparel,USD,2020-09-07,2023-06-19,146,1869.5,3,"Google Paid Search, Google Shopping, Meta Facebook",1.16,,74,f,t,t,f,f,Impossible order counts; Break of eight weeks or more
+A,5eee79,,EUR,2021-10-18,2024-05-20,136,481.5,4,"Google Paid Search, Google Performance Max, Google Shopping, Meta Facebook",1.48,,57,f,f,t,f,f,Break of eight weeks or more
+A,66fe6c,Food & Drink,USD,2021-12-06,2023-06-19,81,329,4,"Google Paid Search, Google Performance Max, Meta Facebook, Meta Instagram",1.59,,5,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+A,6abecf,Other,EUR,2022-03-14,2023-10-16,84,111,3,"Google Paid Search, Google Performance Max, Meta Facebook",3.05,,61,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+A,6be433,Apparel,USD,2022-08-15,2023-11-06,65,161,2,"Meta Facebook, Meta Instagram",2.01,,14,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+A,6dded9,Home & Garden,ZAR,2022-04-25,2023-07-17,65,55,2,"Meta Facebook, Meta Instagram",1.01,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,7059e3,Home & Garden,GBP,2019-11-25,2024-05-13,234,707.5,2,"Google Paid Search, Meta Facebook",1.39,,143,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,70f3b9,Apparel,USD,2020-10-12,2024-05-06,187,203,3,"Google Paid Search, Google Shopping, Meta Facebook",1.45,,134,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,72a86a,Autos & Vehicles,USD,2019-08-19,2024-05-20,249,224,2,"Google Paid Search, Google Shopping",1.15,,106,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,7569a6,Food & Drink,USD,2021-10-18,2024-01-01,116,2254.5,4,"Google Paid Search, Google Performance Max, Meta Facebook, TikTok",2.20,,17,f,f,t,f,f,Break of eight weeks or more
+A,75d7dc,Apparel,GBP,2020-06-15,2024-05-06,204,111.5,2,"Google Performance Max, Meta Facebook",1.58,,89,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,76d1d3,Apparel,GBP,2020-06-29,2024-05-06,202,219,3,"Google Performance Max, Google Shopping, Meta Facebook",1.22,,65,f,f,t,f,f,Break of eight weeks or more
+A,784d6a,Apparel,GBP,2020-04-27,2024-02-26,201,2947,3,"Google Performance Max, Meta Facebook, Meta Instagram",2.23,,50,f,f,t,f,f,Break of eight weeks or more
+A,78740a,Beauty & Fitness,USD,2021-11-15,2023-01-30,64,55.5,3,"Google Paid Search, Meta Facebook, Meta Instagram",1.22,,5,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+A,7a801d,Consumer Electronics,AUD,2023-02-27,2024-05-20,65,379,2,"Google Paid Search, Google Performance Max",1.96,,5,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,7c3748,Apparel,AUD,2021-09-27,2024-05-20,139,838,3,"Google Paid Search, Google Performance Max, Meta Facebook",2.74,,44,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,849e0a,Sports,AUD,2022-06-13,2024-05-20,102,218,4,"Google Performance Max, Google Shopping, Meta Facebook, Meta Instagram",2.15,,12,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+A,84ede2,Home & Garden,USD,2021-08-09,2023-04-10,88,72.5,3,"Google Paid Search, Google Shopping, Meta Facebook",1.91,,47,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+A,882ce7,Beauty & Fitness,GBP,2019-09-30,2024-05-20,243,2324,2,"Google Shopping, Meta Facebook",1.02,,157,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,889929,Food & Drink,NZD,2022-01-17,2023-07-31,81,162,3,"Google Paid Search, Google Performance Max, Meta Facebook",1.62,,47,t,f,t,f,f,Under 104 weeks; Break of eight weeks or more; Branded search clicks jump fivefold
+A,8c7d01,Apparel,USD,2023-01-02,2024-05-06,71,488,2,"Google Performance Max, Meta Facebook",1.06,,6,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,8cfe3c,Beauty & Fitness,USD,2021-07-26,2024-01-22,131,304,5,"Google Paid Search, Google Performance Max, Google Video, Meta Facebook, Meta Instagram",24.74,,48,t,f,t,f,f,Overlap of 5 or more; Break of eight weeks or more; Branded search clicks jump fivefold
+A,8d28b0,Beauty & Fitness,USD,2022-09-12,2024-05-06,87,1220,1,Meta Facebook,1.00,,46,f,f,t,f,f,Under 104 weeks; One channel in use; Break of eight weeks or more
+A,8d8517,Home & Garden,USD,2022-06-06,2023-09-25,69,90,3,"Google Paid Search, Google Performance Max, Meta Facebook",4.53,,47,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+A,93dce3,Home & Garden,GBP,2021-05-10,2024-05-20,159,668,3,"Google Paid Search, Google Shopping, Meta Facebook",2.89,,67,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,9faf9d,Sports,GBP,2022-11-14,2024-05-20,80,70,1,Meta Facebook,1.00,,46,f,f,t,f,f,Under 104 weeks; One channel in use; Break of eight weeks or more
+A,a085f3,Health,GBP,2021-12-27,2024-04-01,119,206,2,"Google Shopping, Meta Facebook",2.66,,0,f,f,t,t,f,Two channels in use
+A,a310b6,,USD,2022-09-12,2024-05-20,89,203,2,"Google Performance Max, Meta Facebook",1.35,,43,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+A,ab0b8d,Food & Drink,USD,2020-08-31,2023-11-13,168,392,3,"Google Paid Search, Google Performance Max, Meta Facebook",2.15,,93,f,f,t,f,f,Break of eight weeks or more
+A,aec6d5,Beauty & Fitness,GBP,2020-11-09,2024-05-13,184,254,3,"Google Paid Search, Google Performance Max, Meta Facebook",2.12,,34,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,b01972,Other,EUR,2021-10-11,2023-10-16,106,157.5,3,"Google Performance Max, Google Shopping, Meta Facebook",1.65,,9,f,f,t,f,f,Break of eight weeks or more
+A,b264e0,Apparel,EUR,2022-02-14,2023-12-11,96,104.5,4,"Google Paid Search, Google Performance Max, Meta Facebook, Meta Instagram",2.19,,28,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+A,ba773e,Business & Industrial,GBP,2020-01-13,2024-05-20,228,4218.5,1,Google Shopping,1.00,,133,f,f,f,f,f,Repeats another brand; One channel in use; Break of eight weeks or more
+A,be42d9,Food & Drink,USD,2022-11-14,2024-05-06,78,2282.5,3,"Google Performance Max, Meta Facebook, Meta Instagram",3.13,,0,f,f,t,f,f,Under 104 weeks
+A,bfb6f6,Home & Garden,GBP,2019-11-25,2024-05-20,235,2011,2,"Google Paid Search, Google Shopping",1.01,,142,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,c5fbe3,Apparel,DKK,2022-10-31,2024-05-13,81,964,2,"Google Performance Max, Meta Facebook",3.56,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+A,c91b1a,Sports,EUR,2020-10-26,2023-06-19,139,167,2,"Google Paid Search, Meta Facebook",1.00,,91,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,d0f788,Home & Garden,GBP,2020-04-20,2023-06-19,166,295,2,"Google Paid Search, Google Shopping",1.14,,96,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,d21504,Home & Garden,USD,2022-03-14,2024-01-01,95,418,2,"Google Performance Max, Meta Facebook",1.83,,52,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+A,d7c14c,Pets & Animals,USD,2021-12-27,2024-02-12,112,105.5,1,Meta Facebook,1.00,,1,f,f,t,f,f,One channel in use
+A,df2082,Beauty & Fitness,USD,2020-11-23,2024-05-06,181,1960,2,"Meta Facebook, Meta Instagram",1.10,,10,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+A,df2cbe,Home & Garden,USD,2022-07-25,2024-05-20,96,79,1,Google Performance Max,1.00,,0,f,f,t,f,f,Under 104 weeks; One channel in use
+A,e1b9e7,Food & Drink,USD,2022-08-15,2024-04-01,86,79.5,3,"Google Paid Search, Meta Facebook, Meta Instagram",1.05,,16,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+A,e6b75c,Beauty & Fitness,GBP,2020-07-20,2023-06-19,153,489,3,"Google Paid Search, Google Shopping, Meta Facebook",1.10,,117,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,e6e7a9,Beauty & Fitness,GBP,2021-03-29,2023-09-25,131,274,2,"Google Paid Search, Meta Facebook",1.21,,20,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+A,eb8304,Health,GBP,2023-02-06,2024-05-20,68,157,1,Google Performance Max,1.00,,28,f,f,t,f,f,Under 104 weeks; One channel in use; Break of eight weeks or more
+A,eee321,Sports,EUR,2021-07-26,2024-02-12,134,904,3,"Google Paid Search, Google Performance Max, Meta Facebook",1.60,,43,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+A,f1504c,Consumer Electronics,GBP,2021-03-29,2023-06-19,117,85,1,Google Shopping,1.00,,78,f,f,t,f,f,One channel in use; Break of eight weeks or more
+A,f1b558,Apparel,GBP,2021-03-08,2024-04-22,164,674.5,1,Meta Facebook,1.00,,96,f,f,t,f,f,One channel in use; Break of eight weeks or more
+A,f7e5ba,Home & Garden,GBP,2021-06-14,2024-05-20,154,604,4,"Google Paid Search, Google Performance Max, Meta Facebook, Meta Instagram",8.90,,97,f,f,t,f,f,Overlap of 5 or more; Break of eight weeks or more
+A,fd215d,,GBP,2022-03-28,2024-05-20,113,503,2,"Google Paid Search, Google Performance Max",1.02,,5,f,f,t,t,f,Two channels in use
+A,ff5c2c,Apparel,USD,2021-06-28,2024-05-06,150,160,4,"Google Paid Search, Google Performance Max, Google Shopping, Meta Facebook",1.78,,63,f,f,t,f,f,Break of eight weeks or more
+B,04769d,Beauty & Fitness,USD,2022-08-01,2023-12-11,72,278,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.69,,26,t,f,t,f,f,Under 104 weeks; Break of eight weeks or more; Branded search clicks jump fivefold
+B,058b38,,GBP,2022-04-04,2023-06-19,64,935,2,"Google Shopping and PMax, Meta Facebook",1.06,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,069f2d,,EUR,2022-12-12,2024-04-01,69,406,2,"Google Shopping and PMax, Meta Facebook",2.57,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,074c74,Health,GBP,2021-09-27,2024-05-13,138,138,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.72,,71,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,088510,Home & Garden,GBP,2019-12-30,2023-06-12,181,146,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.68,,20,f,f,t,f,f,Break of eight weeks or more
+B,09113a,Apparel,USD,2020-06-15,2024-05-20,206,715.5,2,"Google Shopping and PMax, Meta Facebook",1.01,,54,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,098228,Home & Garden,GBP,2020-09-07,2024-05-20,194,103.5,2,"Google Paid Search, Google Shopping and PMax",1.10,,4,t,f,t,f,f,Two channels in use; Branded search clicks jump fivefold
+B,0a2075,Food & Drink,GBP,2020-08-17,2023-06-19,149,182,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",2.00,,22,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,0ae600,,GBP,2022-05-02,2024-05-20,108,227,1,Google Shopping and PMax,1.00,,0,f,f,t,f,f,One channel in use
+B,0b0770,Health,GBP,2021-01-04,2023-01-23,108,111,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",2.15,,15,f,f,t,f,f,Break of eight weeks or more
+B,0d1fc3,Beauty & Fitness,GBP,2019-07-22,2022-11-14,174,2109,2,"Google Paid Search, Google Shopping and PMax",1.12,,10,t,f,f,f,f,Repeats another brand; Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+B,0e2793,Health,JPY,2021-10-18,2023-12-11,113,2867,2,"Google Paid Search, Google Shopping and PMax",1.50,,10,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+B,11c423,Sports,AUD,2022-01-17,2024-05-20,123,243,2,"Google Shopping and PMax, Meta Facebook",2.82,,14,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,15381c,,EUR,2023-02-13,2024-05-06,65,461,2,"Google Paid Search, Google Shopping and PMax",1.96,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,1d2a1c,Home & Garden,GBP,2022-06-06,2023-09-11,67,3810,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",8.66,,0,t,f,t,f,f,Under 104 weeks; Overlap of 5 or more; Branded search clicks jump fivefold
+B,1f9e72,Home & Garden,EUR,2020-02-03,2023-08-28,187,482,2,"Google Shopping and PMax, Meta Facebook",1.14,,41,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,200b40,Toys & Hobbies,GBP,2020-06-01,2024-02-19,195,1498,2,"Google Paid Search, Google Shopping and PMax",2.04,,1,t,f,t,f,f,Two channels in use; Branded search clicks jump fivefold
+B,2467db,Home & Garden,GBP,2021-04-12,2024-04-01,156,616.5,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.96,,14,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,246b6e,Arts & Entertainment,GBP,2022-04-18,2024-05-13,109,795,2,"Google Shopping and PMax, Meta Facebook",1.24,,5,f,f,t,t,f,Two channels in use
+B,258af1,Apparel,GBP,2020-04-27,2023-01-23,144,1033.5,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.82,,27,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,265fb7,Beauty & Fitness,USD,2022-04-04,2023-06-19,64,120.5,2,"Meta Facebook, Meta Instagram",1.19,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,2a3889,Home & Garden,GBP,2020-04-27,2021-08-30,71,248,3,"Google Display and Video, Google Paid Search, Google Shopping and PMax",5.78,,24,t,f,t,f,f,Under 104 weeks; Overlap of 5 or more; Break of eight weeks or more; Branded search clicks jump fivefold
+B,2b15ee,Apparel,USD,2020-02-10,2024-05-20,224,74.5,2,"Google Shopping and PMax, Meta Facebook",1.00,,135,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,2eba9f,Safety & Survival,USD,2023-02-13,2024-05-06,65,68,2,"Google Shopping and PMax, Meta Facebook",1.01,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,32519c,Business & Industrial,GBP,2021-01-25,2022-12-12,99,78,2,"Google Paid Search, Google Shopping and PMax",1.01,,1,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,32cdd7,,GBP,2022-02-21,2024-05-20,118,1446,2,"Google Shopping and PMax, Meta Facebook",3.03,,1,f,f,t,t,f,Two channels in use
+B,33e0bf,Food & Drink,GBP,2021-08-02,2024-05-13,146,1764.5,2,"Meta Facebook, Meta Instagram",1.07,,70,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,35249e,Beauty & Fitness,GBP,2021-05-10,2023-05-01,104,1226.5,2,"Google Paid Search, Meta Facebook",1.97,,62,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+B,3b2d18,,AUD,2022-09-12,2024-05-20,89,302,3,"Google Shopping and PMax, Meta Facebook, Meta Instagram",1.77,,0,f,f,t,f,f,Under 104 weeks
+B,3ddd83,Travel,GBP,2021-03-22,2024-05-20,166,72,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.37,,23,f,f,t,f,f,Break of eight weeks or more
+B,3f4463,Pets & Animals,GBP,2023-03-06,2024-05-20,64,203,2,"Google Paid Search, Google Shopping and PMax",1.01,,13,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+B,3fb90b,Apparel,GBP,2019-10-28,2023-02-27,175,1344,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.19,,5,t,f,t,f,f,Branded search clicks jump fivefold
+B,429c8d,Business & Industrial,GBP,2021-01-18,2024-05-13,174,4359,1,Google Shopping and PMax,1.00,,0,f,f,f,f,f,Repeats another brand; One channel in use
+B,454371,Health,USD,2022-01-03,2024-05-06,123,362,1,Meta Facebook,1.00,,1,f,f,t,f,f,One channel in use
+B,466958,,USD,2022-12-26,2024-05-20,74,8172.5,2,"Google Shopping and PMax, Meta Facebook",2.79,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,49770c,Apparel,GBP,2022-05-23,2024-05-06,103,623,2,"Google Paid Search, Google Shopping and PMax",2.68,,1,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,4a762f,Apparel,USD,2021-08-02,2024-05-13,146,871.5,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",4.82,,51,f,f,t,f,f,Break of eight weeks or more
+B,4b0d65,Beauty & Fitness,USD,2021-05-31,2023-06-19,108,456,2,"Google Shopping and PMax, Meta Facebook",1.41,,16,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,4ff06c,,GBP,2022-09-19,2024-05-20,88,60,2,"Google Shopping and PMax, Meta Facebook",1.94,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,5488b0,Apparel,CLP,2021-11-29,2024-05-20,130,992,3,"Google Shopping and PMax, Meta Facebook, Meta Instagram",1.79,,24,f,f,t,f,f,Break of eight weeks or more
+B,54e100,Business & Industrial,GBP,2020-04-13,2023-01-30,147,362,2,"Google Paid Search, Google Shopping and PMax",1.26,,0,f,f,f,f,f,Repeats another brand; Two channels in use
+B,560f5c,Apparel,USD,2020-09-07,2023-06-19,146,1869.5,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.31,,14,f,t,t,f,f,Impossible order counts; Break of eight weeks or more
+B,5eee79,,EUR,2021-10-18,2024-05-20,136,481.5,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.40,,14,f,f,t,f,f,Break of eight weeks or more
+B,66fe6c,Food & Drink,USD,2021-12-06,2023-06-19,81,329,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",1.59,,5,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+B,6abecf,Other,EUR,2022-03-14,2023-10-16,84,111,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",3.11,,15,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+B,6be433,Apparel,USD,2022-08-15,2023-11-06,65,161,2,"Meta Facebook, Meta Instagram",2.01,,14,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+B,6dded9,Home & Garden,ZAR,2022-04-25,2023-07-17,65,55,2,"Meta Facebook, Meta Instagram",1.01,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,7059e3,Home & Garden,GBP,2019-11-25,2024-05-13,234,707.5,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",2.10,,104,f,f,t,f,f,Break of eight weeks or more
+B,70f3b9,Apparel,USD,2020-10-12,2024-05-06,187,203,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.40,,35,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,72a86a,Autos & Vehicles,USD,2019-08-19,2024-05-20,249,224,2,"Google Paid Search, Google Shopping and PMax",1.79,,0,f,f,t,t,f,Two channels in use
+B,7569a6,Food & Drink,USD,2021-10-18,2024-01-01,116,2254.5,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, TikTok",2.32,,8,f,f,t,f,f,Break of eight weeks or more
+B,75d7dc,Apparel,GBP,2020-06-15,2024-05-06,204,111.5,2,"Google Shopping and PMax, Meta Facebook",1.58,,89,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,76d1d3,Apparel,GBP,2020-06-29,2024-05-06,202,219,2,"Google Shopping and PMax, Meta Facebook",1.19,,65,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,784d6a,Apparel,GBP,2020-04-27,2024-02-26,201,2947,3,"Google Shopping and PMax, Meta Facebook, Meta Instagram",2.23,,50,f,f,t,f,f,Break of eight weeks or more
+B,78740a,Beauty & Fitness,USD,2021-11-15,2023-01-30,64,55.5,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",1.30,,5,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+B,7a801d,Consumer Electronics,AUD,2023-02-27,2024-05-20,65,379,2,"Google Paid Search, Google Shopping and PMax",1.96,,5,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,7c3748,Apparel,AUD,2021-09-27,2024-05-20,139,838,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",2.49,,44,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,849e0a,Sports,AUD,2022-06-13,2024-05-20,102,218,3,"Google Shopping and PMax, Meta Facebook, Meta Instagram",2.14,,12,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+B,84ede2,Home & Garden,USD,2021-08-09,2023-04-10,88,72.5,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",2.17,,2,f,f,t,f,f,Under 104 weeks
+B,882ce7,Beauty & Fitness,GBP,2019-09-30,2024-05-20,243,2324,2,"Google Shopping and PMax, Meta Facebook",1.04,,25,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,889929,Food & Drink,NZD,2022-01-17,2023-07-31,81,162,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.99,,5,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+B,8c7d01,Apparel,USD,2023-01-02,2024-05-06,71,488,2,"Google Shopping and PMax, Meta Facebook",1.06,,6,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,8cfe3c,Beauty & Fitness,USD,2021-07-26,2024-01-22,131,304,5,"Google Display and Video, Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",25.33,,48,t,f,t,f,f,Overlap of 5 or more; Break of eight weeks or more; Branded search clicks jump fivefold
+B,8d28b0,Beauty & Fitness,USD,2022-09-12,2024-05-06,87,1220,1,Meta Facebook,1.00,,46,f,f,t,f,f,Under 104 weeks; One channel in use; Break of eight weeks or more
+B,8d8517,Home & Garden,USD,2022-06-06,2023-09-25,69,90,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",4.53,,47,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+B,93dce3,Home & Garden,GBP,2021-05-10,2024-05-20,159,668,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",2.89,,67,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,9faf9d,Sports,GBP,2022-11-14,2024-05-20,80,70,1,Meta Facebook,1.00,,46,f,f,t,f,f,Under 104 weeks; One channel in use; Break of eight weeks or more
+B,a085f3,Health,GBP,2021-12-27,2024-04-01,119,206,2,"Google Shopping and PMax, Meta Facebook",2.66,,0,f,f,t,t,f,Two channels in use
+B,a310b6,,USD,2022-09-12,2024-05-20,89,203,2,"Google Shopping and PMax, Meta Facebook",1.35,,43,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+B,ab0b8d,Food & Drink,USD,2020-08-31,2023-11-13,168,392,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",2.02,,0,f,f,t,t,t,""
+B,aec6d5,Beauty & Fitness,GBP,2020-11-09,2024-05-13,184,254,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",2.12,,34,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,b01972,Other,EUR,2021-10-11,2023-10-16,106,157.5,2,"Google Shopping and PMax, Meta Facebook",1.28,,6,f,f,t,t,f,Two channels in use
+B,b264e0,Apparel,EUR,2022-02-14,2023-12-11,96,104.5,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",2.19,,28,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+B,ba773e,Business & Industrial,GBP,2020-01-13,2024-05-20,228,4218.5,1,Google Shopping and PMax,1.00,,0,f,f,f,f,f,Repeats another brand; One channel in use
+B,be42d9,Food & Drink,USD,2022-11-14,2024-05-06,78,2282.5,3,"Google Shopping and PMax, Meta Facebook, Meta Instagram",3.13,,0,f,f,t,f,f,Under 104 weeks
+B,bfb6f6,Home & Garden,GBP,2019-11-25,2024-05-20,235,2011,2,"Google Paid Search, Google Shopping and PMax",1.50,,2,t,f,t,f,f,Two channels in use; Branded search clicks jump fivefold
+B,c5fbe3,Apparel,DKK,2022-10-31,2024-05-13,81,964,2,"Google Shopping and PMax, Meta Facebook",3.56,,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+B,c91b1a,Sports,EUR,2020-10-26,2023-06-19,139,167,2,"Google Paid Search, Meta Facebook",1.00,,77,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+B,d0f788,Home & Garden,GBP,2020-04-20,2023-06-19,166,295,2,"Google Paid Search, Google Shopping and PMax",1.23,,1,f,f,t,t,f,Two channels in use
+B,d21504,Home & Garden,USD,2022-03-14,2024-01-01,95,418,2,"Google Shopping and PMax, Meta Facebook",1.60,,52,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+B,d7c14c,Pets & Animals,USD,2021-12-27,2024-02-12,112,105.5,1,Meta Facebook,1.00,,1,f,f,t,f,f,One channel in use
+B,df2082,Beauty & Fitness,USD,2020-11-23,2024-05-06,181,1960,2,"Meta Facebook, Meta Instagram",1.10,,10,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+B,df2cbe,Home & Garden,USD,2022-07-25,2024-05-20,96,79,1,Google Shopping and PMax,1.00,,0,f,f,t,f,f,Under 104 weeks; One channel in use
+B,e1b9e7,Food & Drink,USD,2022-08-15,2024-04-01,86,79.5,3,"Google Paid Search, Meta Facebook, Meta Instagram",1.05,,16,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+B,e6b75c,Beauty & Fitness,GBP,2020-07-20,2023-06-19,153,489,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.63,,17,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,e6e7a9,Beauty & Fitness,GBP,2021-03-29,2023-09-25,131,274,2,"Google Paid Search, Meta Facebook",1.21,,20,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+B,eb8304,Health,GBP,2023-02-06,2024-05-20,68,157,1,Google Shopping and PMax,1.00,,0,f,f,t,f,f,Under 104 weeks; One channel in use
+B,eee321,Sports,EUR,2021-07-26,2024-02-12,134,904,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.55,,9,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+B,f1504c,Consumer Electronics,GBP,2021-03-29,2023-06-19,117,85,1,Google Shopping and PMax,1.00,,54,f,f,t,f,f,One channel in use; Break of eight weeks or more
+B,f1b558,Apparel,GBP,2021-03-08,2024-04-22,164,674.5,1,Meta Facebook,1.00,,96,f,f,t,f,f,One channel in use; Break of eight weeks or more
+B,f7e5ba,Home & Garden,GBP,2021-06-14,2024-05-20,154,604,4,"Google Paid Search, Google Shopping and PMax, Meta Facebook, Meta Instagram",9.15,,4,f,f,t,f,f,Overlap of 5 or more
+B,fd215d,,GBP,2022-03-28,2024-05-20,113,503,2,"Google Paid Search, Google Shopping and PMax",1.02,,5,f,f,t,t,f,Two channels in use
+B,ff5c2c,Apparel,USD,2021-06-28,2024-05-06,150,160,3,"Google Paid Search, Google Shopping and PMax, Meta Facebook",1.33,,0,f,f,t,t,t,""
+C,04769d,Beauty & Fitness,USD,2022-08-01,2023-12-11,72,278,3,"Google Paid Search, Google Shopping and PMax, Meta",1.69,4.81,26,t,f,t,f,f,Under 104 weeks; Break of eight weeks or more; Branded search clicks jump fivefold
+C,058b38,,GBP,2022-04-04,2023-06-19,64,935,2,"Google Shopping and PMax, Meta",1.06,2.22,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,069f2d,,EUR,2022-12-12,2024-04-01,69,406,2,"Google Shopping and PMax, Meta",2.57,8.28,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,074c74,Health,GBP,2021-09-27,2024-05-13,138,138,3,"Google Paid Search, Google Shopping and PMax, Meta",1.72,2.96,71,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,088510,Home & Garden,GBP,2019-12-30,2023-06-12,181,146,3,"Google Paid Search, Google Shopping and PMax, Meta",1.68,2.52,20,f,f,t,f,f,Break of eight weeks or more
+C,09113a,Apparel,USD,2020-06-15,2024-05-20,206,715.5,2,"Google Shopping and PMax, Meta",1.01,1.77,0,f,f,t,t,f,Two channels in use
+C,098228,Home & Garden,GBP,2020-09-07,2024-05-20,194,103.5,2,"Google Paid Search, Google Shopping and PMax",1.10,1.58,4,t,f,t,f,f,Two channels in use; Branded search clicks jump fivefold
+C,0a2075,Food & Drink,GBP,2020-08-17,2023-06-19,149,182,3,"Google Paid Search, Google Shopping and PMax, Meta",2.00,2.35,22,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,0ae600,,GBP,2022-05-02,2024-05-20,108,227,1,Google Shopping and PMax,1.00,1.76,0,f,f,t,f,f,One channel in use
+C,0b0770,Health,GBP,2021-01-04,2023-01-23,108,111,3,"Google Paid Search, Google Shopping and PMax, Meta",1.08,2.93,15,f,f,t,f,f,Break of eight weeks or more
+C,0d1fc3,Beauty & Fitness,GBP,2019-07-22,2022-11-14,174,2109,2,"Google Paid Search, Google Shopping and PMax",1.12,1.52,10,t,f,f,f,f,Repeats another brand; Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+C,0e2793,Health,JPY,2021-10-18,2023-12-11,113,2867,2,"Google Paid Search, Google Shopping and PMax",1.50,1.89,10,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+C,11c423,Sports,AUD,2022-01-17,2024-05-20,123,243,2,"Google Shopping and PMax, Meta",2.82,4.01,14,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+C,15381c,,EUR,2023-02-13,2024-05-06,65,461,2,"Google Paid Search, Google Shopping and PMax",1.96,3.65,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,1d2a1c,Home & Garden,GBP,2022-06-06,2023-09-11,67,3810,3,"Google Paid Search, Google Shopping and PMax, Meta",8.66,17.28,0,t,f,t,f,f,Under 104 weeks; Overlap of 5 or more; Branded search clicks jump fivefold
+C,1f9e72,Home & Garden,EUR,2020-02-03,2023-08-28,187,482,2,"Google Shopping and PMax, Meta",1.14,1.63,41,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+C,200b40,Toys & Hobbies,GBP,2020-06-01,2024-02-19,195,1498,2,"Google Paid Search, Google Shopping and PMax",2.04,2.34,1,t,f,t,f,f,Two channels in use; Branded search clicks jump fivefold
+C,2467db,Home & Garden,GBP,2021-04-12,2024-04-01,156,616.5,3,"Google Paid Search, Google Shopping and PMax, Meta",1.96,3.37,14,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,246b6e,Arts & Entertainment,GBP,2022-04-18,2024-05-13,109,795,2,"Google Shopping and PMax, Meta",1.24,5.34,5,f,f,t,t,f,Two channels in use
+C,258af1,Apparel,GBP,2020-04-27,2023-01-23,144,1033.5,3,"Google Paid Search, Google Shopping and PMax, Meta",1.82,3.19,27,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,265fb7,Beauty & Fitness,USD,2022-04-04,2023-06-19,64,120.5,1,Meta,1.00,9.46,0,f,f,t,f,f,Under 104 weeks; One channel in use
+C,2a3889,Home & Garden,GBP,2020-04-27,2021-08-30,71,248,3,"Google Display and Video, Google Paid Search, Google Shopping and PMax",5.78,7.52,24,t,f,t,f,f,Under 104 weeks; Overlap of 5 or more; Break of eight weeks or more; Branded search clicks jump fivefold
+C,2b15ee,Apparel,USD,2020-02-10,2024-05-20,224,74.5,2,"Google Shopping and PMax, Meta",1.00,1.81,3,f,f,t,t,f,Two channels in use
+C,2eba9f,Safety & Survival,USD,2023-02-13,2024-05-06,65,68,2,"Google Shopping and PMax, Meta",1.01,5.88,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,32519c,Business & Industrial,GBP,2021-01-25,2022-12-12,99,78,2,"Google Paid Search, Google Shopping and PMax",1.01,3.76,1,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,32cdd7,,GBP,2022-02-21,2024-05-20,118,1446,2,"Google Shopping and PMax, Meta",3.03,4.77,1,f,f,t,t,f,Two channels in use
+C,33e0bf,Food & Drink,GBP,2021-08-02,2024-05-13,146,1764.5,1,Meta,1.00,1.12,0,f,f,t,f,f,One channel in use
+C,35249e,Beauty & Fitness,GBP,2021-05-10,2023-05-01,104,1226.5,2,"Google Paid Search, Meta",2.68,5.82,5,t,f,t,f,f,Two channels in use; Branded search clicks jump fivefold
+C,3b2d18,,AUD,2022-09-12,2024-05-20,89,302,2,"Google Shopping and PMax, Meta",1.75,4.84,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,3ddd83,Travel,GBP,2021-03-22,2024-05-20,166,72,3,"Google Paid Search, Google Shopping and PMax, Meta",1.37,2.60,23,f,f,t,f,f,Break of eight weeks or more
+C,3f4463,Pets & Animals,GBP,2023-03-06,2024-05-20,64,203,2,"Google Paid Search, Google Shopping and PMax",1.01,5.34,13,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+C,3fb90b,Apparel,GBP,2019-10-28,2023-02-27,175,1344,3,"Google Paid Search, Google Shopping and PMax, Meta",1.19,1.85,5,t,f,t,f,f,Branded search clicks jump fivefold
+C,429c8d,Business & Industrial,GBP,2021-01-18,2024-05-13,174,4359,1,Google Shopping and PMax,1.00,2.37,0,f,f,f,f,f,Repeats another brand; One channel in use
+C,454371,Health,USD,2022-01-03,2024-05-06,123,362,1,Meta,1.00,5.29,1,f,f,t,f,f,One channel in use
+C,466958,,USD,2022-12-26,2024-05-20,74,8172.5,2,"Google Shopping and PMax, Meta",2.79,4.14,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,49770c,Apparel,GBP,2022-05-23,2024-05-06,103,623,2,"Google Paid Search, Google Shopping and PMax",2.68,4.68,1,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,4a762f,Apparel,USD,2021-08-02,2024-05-13,146,871.5,3,"Google Paid Search, Google Shopping and PMax, Meta",4.99,7.44,2,f,f,t,t,t,""
+C,4b0d65,Beauty & Fitness,USD,2021-05-31,2023-06-19,108,456,2,"Google Shopping and PMax, Meta",1.41,3.55,16,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+C,4ff06c,,GBP,2022-09-19,2024-05-20,88,60,2,"Google Shopping and PMax, Meta",1.94,3.01,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,5488b0,Apparel,CLP,2021-11-29,2024-05-20,130,992,2,"Google Shopping and PMax, Meta",1.69,2.06,0,f,f,t,t,f,Two channels in use
+C,54e100,Business & Industrial,GBP,2020-04-13,2023-01-30,147,362,2,"Google Paid Search, Google Shopping and PMax",1.26,3.49,0,f,f,f,f,f,Repeats another brand; Two channels in use
+C,560f5c,Apparel,USD,2020-09-07,2023-06-19,146,1869.5,3,"Google Paid Search, Google Shopping and PMax, Meta",1.31,2.21,14,f,t,t,f,f,Impossible order counts; Break of eight weeks or more
+C,5eee79,,EUR,2021-10-18,2024-05-20,136,481.5,3,"Google Paid Search, Google Shopping and PMax, Meta",1.40,1.93,14,f,f,t,f,f,Break of eight weeks or more
+C,66fe6c,Food & Drink,USD,2021-12-06,2023-06-19,81,329,3,"Google Paid Search, Google Shopping and PMax, Meta",1.10,2.23,2,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+C,6abecf,Other,EUR,2022-03-14,2023-10-16,84,111,3,"Google Paid Search, Google Shopping and PMax, Meta",3.11,5.79,15,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+C,6be433,Apparel,USD,2022-08-15,2023-11-06,65,161,1,Meta,1.00,2.86,0,f,f,t,f,f,Under 104 weeks; One channel in use
+C,6dded9,Home & Garden,ZAR,2022-04-25,2023-07-17,65,55,1,Meta,1.00,1.63,0,f,f,t,f,f,Under 104 weeks; One channel in use
+C,7059e3,Home & Garden,GBP,2019-11-25,2024-05-13,234,707.5,3,"Google Paid Search, Google Shopping and PMax, Meta",2.10,3.28,104,f,f,t,f,f,Break of eight weeks or more
+C,70f3b9,Apparel,USD,2020-10-12,2024-05-06,187,203,3,"Google Paid Search, Google Shopping and PMax, Meta",1.40,2.40,35,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,72a86a,Autos & Vehicles,USD,2019-08-19,2024-05-20,249,224,2,"Google Paid Search, Google Shopping and PMax",1.79,7.79,0,f,f,t,t,f,Two channels in use
+C,7569a6,Food & Drink,USD,2021-10-18,2024-01-01,116,2254.5,4,"Google Paid Search, Google Shopping and PMax, Meta, TikTok",2.32,6.98,8,f,f,t,f,f,Break of eight weeks or more
+C,75d7dc,Apparel,GBP,2020-06-15,2024-05-06,204,111.5,2,"Google Shopping and PMax, Meta",1.58,2.11,89,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+C,76d1d3,Apparel,GBP,2020-06-29,2024-05-06,202,219,2,"Google Shopping and PMax, Meta",1.19,3.08,65,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+C,784d6a,Apparel,GBP,2020-04-27,2024-02-26,201,2947,2,"Google Shopping and PMax, Meta",1.22,3.24,20,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+C,78740a,Beauty & Fitness,USD,2021-11-15,2023-01-30,64,55.5,3,"Google Paid Search, Google Shopping and PMax, Meta",1.23,2.85,2,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+C,7a801d,Consumer Electronics,AUD,2023-02-27,2024-05-20,65,379,2,"Google Paid Search, Google Shopping and PMax",1.96,4.99,5,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,7c3748,Apparel,AUD,2021-09-27,2024-05-20,139,838,3,"Google Paid Search, Google Shopping and PMax, Meta",2.49,3.77,44,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,849e0a,Sports,AUD,2022-06-13,2024-05-20,102,218,2,"Google Shopping and PMax, Meta",1.12,1.70,11,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+C,84ede2,Home & Garden,USD,2021-08-09,2023-04-10,88,72.5,3,"Google Paid Search, Google Shopping and PMax, Meta",2.17,3.01,2,f,f,t,f,f,Under 104 weeks
+C,882ce7,Beauty & Fitness,GBP,2019-09-30,2024-05-20,243,2324,2,"Google Shopping and PMax, Meta",1.04,2.02,25,f,f,t,f,f,Two channels in use; Break of eight weeks or more
+C,889929,Food & Drink,NZD,2022-01-17,2023-07-31,81,162,3,"Google Paid Search, Google Shopping and PMax, Meta",1.99,3.69,5,t,f,t,f,f,Under 104 weeks; Branded search clicks jump fivefold
+C,8c7d01,Apparel,USD,2023-01-02,2024-05-06,71,488,2,"Google Shopping and PMax, Meta",1.06,3.67,6,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,8cfe3c,Beauty & Fitness,USD,2021-07-26,2024-01-22,131,304,4,"Google Display and Video, Google Paid Search, Google Shopping and PMax, Meta",21.33,21.96,8,t,f,t,f,f,Overlap of 5 or more; Break of eight weeks or more; Branded search clicks jump fivefold
+C,8d28b0,Beauty & Fitness,USD,2022-09-12,2024-05-06,87,1220,1,Meta,1.00,4.36,46,f,f,t,f,f,Under 104 weeks; One channel in use; Break of eight weeks or more
+C,8d8517,Home & Garden,USD,2022-06-06,2023-09-25,69,90,3,"Google Paid Search, Google Shopping and PMax, Meta",4.56,6.92,6,f,f,t,f,f,Under 104 weeks
+C,93dce3,Home & Garden,GBP,2021-05-10,2024-05-20,159,668,3,"Google Paid Search, Google Shopping and PMax, Meta",2.89,5.23,67,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,9faf9d,Sports,GBP,2022-11-14,2024-05-20,80,70,1,Meta,1.00,1.71,46,f,f,t,f,f,Under 104 weeks; One channel in use; Break of eight weeks or more
+C,a085f3,Health,GBP,2021-12-27,2024-04-01,119,206,2,"Google Shopping and PMax, Meta",2.66,5.49,0,f,f,t,t,f,Two channels in use
+C,a310b6,,USD,2022-09-12,2024-05-20,89,203,2,"Google Shopping and PMax, Meta",1.35,3.04,43,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+C,ab0b8d,Food & Drink,USD,2020-08-31,2023-11-13,168,392,3,"Google Paid Search, Google Shopping and PMax, Meta",2.02,2.56,0,f,f,t,t,t,""
+C,aec6d5,Beauty & Fitness,GBP,2020-11-09,2024-05-13,184,254,3,"Google Paid Search, Google Shopping and PMax, Meta",2.12,4.81,34,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,b01972,Other,EUR,2021-10-11,2023-10-16,106,157.5,2,"Google Shopping and PMax, Meta",1.28,1.91,6,f,f,t,t,f,Two channels in use
+C,b264e0,Apparel,EUR,2022-02-14,2023-12-11,96,104.5,3,"Google Paid Search, Google Shopping and PMax, Meta",1.26,2.64,23,f,f,t,f,f,Under 104 weeks; Break of eight weeks or more
+C,ba773e,Business & Industrial,GBP,2020-01-13,2024-05-20,228,4218.5,1,Google Shopping and PMax,1.00,2.90,0,f,f,f,f,f,Repeats another brand; One channel in use
+C,be42d9,Food & Drink,USD,2022-11-14,2024-05-06,78,2282.5,2,"Google Shopping and PMax, Meta",2.73,3.76,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,bfb6f6,Home & Garden,GBP,2019-11-25,2024-05-20,235,2011,2,"Google Paid Search, Google Shopping and PMax",1.50,1.82,2,t,f,t,f,f,Two channels in use; Branded search clicks jump fivefold
+C,c5fbe3,Apparel,DKK,2022-10-31,2024-05-13,81,964,2,"Google Shopping and PMax, Meta",3.56,4.95,0,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,c91b1a,Sports,EUR,2020-10-26,2023-06-19,139,167,2,"Google Paid Search, Meta",1.00,1.32,77,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+C,d0f788,Home & Garden,GBP,2020-04-20,2023-06-19,166,295,2,"Google Paid Search, Google Shopping and PMax",1.23,2.20,1,f,f,t,t,f,Two channels in use
+C,d21504,Home & Garden,USD,2022-03-14,2024-01-01,95,418,2,"Google Shopping and PMax, Meta",2.03,3.50,48,f,f,t,f,f,Under 104 weeks; Two channels in use; Break of eight weeks or more
+C,d7c14c,Pets & Animals,USD,2021-12-27,2024-02-12,112,105.5,1,Meta,1.00,1.20,1,f,f,t,f,f,One channel in use
+C,df2082,Beauty & Fitness,USD,2020-11-23,2024-05-06,181,1960,1,Meta,1.00,2.60,0,f,f,t,f,f,One channel in use
+C,df2cbe,Home & Garden,USD,2022-07-25,2024-05-20,96,79,1,Google Shopping and PMax,1.00,1.11,0,f,f,t,f,f,Under 104 weeks; One channel in use
+C,e1b9e7,Food & Drink,USD,2022-08-15,2024-04-01,86,79.5,2,"Google Paid Search, Meta",1.02,2.79,1,f,f,t,f,f,Under 104 weeks; Two channels in use
+C,e6b75c,Beauty & Fitness,GBP,2020-07-20,2023-06-19,153,489,3,"Google Paid Search, Google Shopping and PMax, Meta",1.63,2.06,17,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,e6e7a9,Beauty & Fitness,GBP,2021-03-29,2023-09-25,131,274,2,"Google Paid Search, Meta",1.21,5.59,20,t,f,t,f,f,Two channels in use; Break of eight weeks or more; Branded search clicks jump fivefold
+C,eb8304,Health,GBP,2023-02-06,2024-05-20,68,157,1,Google Shopping and PMax,1.00,2.99,0,f,f,t,f,f,Under 104 weeks; One channel in use
+C,eee321,Sports,EUR,2021-07-26,2024-02-12,134,904,3,"Google Paid Search, Google Shopping and PMax, Meta",1.55,2.10,9,t,f,t,f,f,Break of eight weeks or more; Branded search clicks jump fivefold
+C,f1504c,Consumer Electronics,GBP,2021-03-29,2023-06-19,117,85,1,Google Shopping and PMax,1.00,1.55,54,f,f,t,f,f,One channel in use; Break of eight weeks or more
+C,f1b558,Apparel,GBP,2021-03-08,2024-04-22,164,674.5,1,Meta,1.00,3.02,96,f,f,t,f,f,One channel in use; Break of eight weeks or more
+C,f7e5ba,Home & Garden,GBP,2021-06-14,2024-05-20,154,604,3,"Google Paid Search, Google Shopping and PMax, Meta",1.80,9.01,3,f,f,t,t,t,""
+C,fd215d,,GBP,2022-03-28,2024-05-20,113,503,2,"Google Paid Search, Google Shopping and PMax",1.02,1.63,5,f,f,t,t,f,Two channels in use
+C,ff5c2c,Apparel,USD,2021-06-28,2024-05-06,150,160,3,"Google Paid Search, Google Shopping and PMax, Meta",1.33,1.61,0,f,f,t,t,t,""
