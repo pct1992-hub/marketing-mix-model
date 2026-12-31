@@ -1,7 +1,7 @@
 # First Model Results
 
 **Author:** Peter Thompson
-**Status:** First version, December 30, 2026. Ranges, the simulation, the budget, and the test design are still to come.
+**Status:** First version, December 30, 2026. Ranges and the simulation are in [Simulation and Ranges](simulation_and_ranges.md). The budget and the test design are still to come.
 **Data:** Anderson, A. (2024), figshare, https://doi.org/10.6084/m9.figshare.25314841.v3, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Main Finding
@@ -49,6 +49,6 @@ These were set in the code before the results were seen.
 
 ## Limits
 
-- There are no ranges yet, so each figure is a single estimate.
+- Each figure here is a single estimate. The ranges are in [Simulation and Ranges](simulation_and_ranges.md).
 - Brands with under 130 weeks have fewer than two years left for training, so their results are less reliable.
 - The main brand's test weeks end before Black Friday.

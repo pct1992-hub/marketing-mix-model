@@ -1,0 +1,5 @@
+"case","runs","median_r2","beats_no_ads_5pct","credit_ok_pct","over_100_pct","pass_both_runs","estimate_when_pass","right_channel_pct"
+"Spending Set at Random",200,0.511844900626863,21.5,32,4.5,17,42.6963775838098,48
+"Spending Follows the Season",200,0.604628559510382,19,23,7.5,7,41.0349628697385,48
+"Spending Follows Hidden Demand",200,0.711214220965899,92.5,1.5,50.5,3,61.2555501182762,70
+"Hidden Demand, Ads Do Nothing",200,0.746020290698507,81.5,8.5,9.5,13,48.5865046527189,NA
