@@ -2,6 +2,8 @@
 
 **[Open the Marketing Budget Planner](https://pct1992-marketing-budget-planner.share.connect.posit.cloud/)** to move a budget between channels, see the likely effect on sales and profit, and plan a test. No sign-in is needed. If nobody has used it for a while, it may need a moment to start.
 
+**[Read the Report](https://pct1992-hub.github.io/marketing-mix-model/report/marketing_mix_report.html)** for the checks, the simulation, and the test design. Short on time? Read the **[One-Page Summary (PDF)](report/one_page_summary.pdf)**.
+
 By Peter Thompson. This project uses real daily sales and ad spending from 93 anonymous online brands to ask how much each channel adds to sales, where the next dollar should go, and how far to trust the answer.
 
 ## The Main Finding: Test Before Moving Any Money
@@ -25,6 +27,7 @@ By Peter Thompson. This project uses real daily sales and ad spending from 93 an
 
 ## What's Here
 
+- **The report:** a [web page](https://pct1992-hub.github.io/marketing-mix-model/report/marketing_mix_report.html) or an [eight-page PDF](report/marketing_mix_report.pdf). The [one-page summary](report/one_page_summary.pdf) is written for a head of marketing and a CFO: what to move, what to test, and how sure the answer is.
 - **The app:** the [Marketing Budget Planner](https://pct1992-marketing-budget-planner.share.connect.posit.cloud/) covers the 14 tested brands. Its code is in `app/`. To run it on your own computer, use `shiny::runApp("app")`.
 - **The dashboard:** [Marketing Performance Watch](dashboard/README.md) shows spending, results, and which brands the model can handle. [Download it](https://github.com/pct1992-hub/marketing-mix-model/raw/main/dashboard/marketing_performance_watch.pbix) for the free Power BI Desktop on Windows, or see [pictures of all five pages](dashboard/README.md#the-pages).
 - **The plan:** the [analysis plan](docs/analysis_plan.md) set the four checks before any model was fitted.
@@ -44,6 +47,7 @@ The original data isn't stored here. The weekly files made from it are in `data/
 4. In R, install the packages: `install.packages(c("shiny", "bslib", "ggplot2", "scales", "openxlsx", "brms"))`. The Bayesian steps also need [Rtools](https://cran.r-project.org/bin/windows/Rtools/) on Windows.
 5. From the project folder, run the numbered scripts in `R/` in order, `01` to `12`. For example: `Rscript R/01_main_brand.R`. The other files in `R/` hold shared functions.
 6. Run the four files in `tests/` to check the results.
+7. For the report, install [Quarto](https://quarto.org/) and the packages `dplyr`, `tidyr`, `knitr`, `rmarkdown`, and `ragg`. Then run `quarto render report/marketing_mix_report.qmd` and `quarto render report/one_page_summary.qmd`. Both use the Segoe UI font. The charts are in `report/charts.R`.
 
 ## Limitations
 

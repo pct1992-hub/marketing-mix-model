@@ -1,0 +1,329 @@
+---
+title: "Where Should the Next Ad Dollar Go?"
+subtitle: "Testing a Marketing Mix Model on Real Online Brands"
+author: "Peter Thompson"
+date: "2026-12-31"
+date-format: "MMMM D, YYYY"
+lang: en
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dpi: 220
+    fig.width: 7
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-title: "Contents"
+    toc-depth: 2
+    theme: cosmo
+    css: report.css
+    published-title: "Date"
+    link-external-newwindow: true
+    fig-responsive: true
+    format-links: false
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.9in
+      y: 0.8in
+    mainfont: "Segoe UI"
+    fontsize: 9.5pt
+    include-in-header: header.typ
+---
+
+```{r}
+#| label: setup
+source("charts.R")
+app <- "https://pct1992-marketing-budget-planner.share.connect.posit.cloud/"
+repo <- "https://github.com/pct1992-hub/marketing-mix-model"
+table_of <- function(x, align = NULL) knitr::kable(x, format = "pipe", align = align, row.names = FALSE)
+ranged <- \(est, lo, hi, f) paste0(f(est), " (", span(lo, hi, f), ")")
+ch <- names(channels)
+
+# Drop in spending from July 31 to October 1, 2023, against the ten weeks before
+dip <- weeks26 |> mutate(part = ifelse(week >= "2023-07-31" & week <= "2023-09-25", "dip", ifelse(week >= "2023-05-22" & week < "2023-07-31", "before", NA))) |> filter(!is.na(part)) |> group_by(part) |>
+  summarise(n = n(), across(c(ad_spending, with_ads, actual), mean)); fall <- \(col) 100 * (1 - dip[[col]][dip$part == "dip"] / dip[[col]][dip$part == "before"])
+stopifnot(dip$n[dip$part == "before"] == 10, dip$n[dip$part == "dip"] == 9)
+
+# The regional test: 12 weeks measured, 15% weekly variation, 18% break-even drop
+even <- E("break_even_pct"); expect <- E("pause_pct"); se <- 15 * sqrt(2 / 12); tc <- qt(.975, 22); clear <- tc * se
+yes_if_right <- 1 - pt(tc, 22, ncp = (expect - even) / se); no_if_zero <- pt(-tc, 22, ncp = -even / se)
+long_weeks <- ceiling(power.t.test(delta = expect - even, sd = 15, power = .8)$n); lost <- E("weekly_profit_lost") / 2
+noise <- \(s, w) regional$smallest_effect_pct[regional$gap_noise_pct == s & regional$weeks == w]
+year_cost <- 52 * E("spending"); sales_now <- E("spending") / 0.5 / even * 100
+
+# Average return, from the pause results in the test file, against the next dollar
+average <- \(k) E("pause_pct", k) / 100 * sales_now / E("spending", k)
+kt <- known |> group_by(case, seed) |> slice(1) |> ungroup() |> count(case)
+kall <- known |> filter(channel == "total") |> group_by(case) |> summarise(truth = mean(true), estimate = mean(estimate), hit = sum(true >= lower & true <= upper), n = n())
+KT <- \(c, col) kall[[col]][kall$case == c]
+cov_total <- \(c, d) cover$contains_truth_pct[cover$case == c & cover$channel == "total" & cover$follows_demand == d & cover$hidden_share == 0.5]
+range5 <- bayes |> filter(channel == "total")
+
+# Why brands were left out, after channels were combined
+left <- fitness |> filter(grouping == "C", qualifies_two != "t"); why <- table(unlist(strsplit(left$reason, "; ")))
+stopifnot(nrow(left) == 79, length(unique(fitness$series)) == 93)
+```
+
+```{=typst}
+#set par(justify: false)
+#set text(hyphenate: false)
+```
+
+::: {.callout-note icon=false title="Try a Budget Yourself"}
+The free [Marketing Budget Planner](`r app`) lets you move a weekly budget between channels and see the likely effect on sales and profit. No sign-in is needed. If nobody has used it for a while, it may need a moment to start.
+:::
+
+A marketing mix model uses weekly sales and ad spending to split a brand's sales between its ads and everything else. This report tests one on real data from 93 anonymous online brands, published by [Anderson (2024)](https://doi.org/10.6084/m9.figshare.25314841.v3).
+
+## The Short Answer
+
+**Run a test before moving any money.** Only `r nrow(brands)` of the 93 brands had data good enough to try the model. Four checks were set before any model was fitted, and no brand passed all four.
+
+**How much do ads add to sales?** The model can't say reliably. For `r word(over)` of the 14 brands, it credits ads with more than all of the brand's sales, which can't be right.
+
+**Does it forecast better than a model without ads?** For `r word(sum(brands$better_than_no_ads_pct >= 5))` of the 14, yes, by 5% or more. That doesn't prove the credit is right. In made-up sales where ads do nothing, the model still credits them with about `r pct(S(nothing, "estimated_effect"))`.
+
+**Where should the next dollar go?** For the main brand, Search and Meta look better than Google Shopping and Performance Max, but the ranges overlap. The best split of the same budget is expected to add about `r near(move$change_in_sales, 10)` a week, or `r pct(100 * move$change_in_sales / sales_now)` of sales. The 90% range runs from `r near(-move$change_lower, 10)` less to `r near(move$change_upper, 10)` more a week.
+
+**What needs a real test first?** Google Shopping and Performance Max, which takes `r pct(G("now_share", "shopping_pmax"))` of the main brand's current budget, or about `r near(year_cost, 1000)` a year. Pause it in half of the US regions for 14 weeks and compare sales.
+
+**Main limits:** no one split customers or regions at random, so nothing here proves that an ad caused a sale. The data covers online sales and spending on Google, Meta, and TikTok only. It has no product costs, so every profit figure uses an example margin of 50%.
+
+```{r}
+#| label: fig-credit
+#| fig-height: 3.6
+#| fig-cap: "One bar per brand, using the setting chosen from earlier weeks. Orange marks credit above 100% of sales. Brands are shown by the code used in the data."
+#| fig-alt: "Bar chart of 14 brands. Nine are credited with more than 100% of sales, from 100.2% to 224%. The other five range from 46% to 77%."
+stopifnot(over == 9, sum(brands$credit_total > 100) == 9)
+chart_credit()
+```
+
+## Move the Budget Yourself
+
+The [Marketing Budget Planner](`r app`) starts from the main brand's current budget. Move a slider, and it shows the change in sales and profit with a range. It also shows the four checks for all 14 brands and helps you plan a test.
+
+![Moving Search to $2,270 a week with the total held fixed. The model expects $557 more in weekly sales, but the range includes a loss.](app_screenshot.png){#fig-app fig-alt="Screenshot of the Marketing Budget Planner. A warning at the top says to test before moving money. Search is set to 2,270 dollars a week, Shopping and Performance Max to 7,160, and Meta to 1,380. Sales are expected to rise by 557 dollars, with a range from minus 1,723 to plus 3,156." width="78%"}
+
+A [Power BI dashboard](`r repo`/tree/main/dashboard) shows spending, results, and which brands the model can handle.
+
+## No Brand Passed All Four Checks
+
+The [analysis plan](`r repo`/blob/main/docs/analysis_plan.md) set the pass marks before any model was fitted. If a brand fails any of them, the advice is to test, not to move money.
+
+```{r}
+#| label: tbl-checks
+#| tbl-colwidths: [28, 54, 18]
+#| tbl-cap: "The Four Checks"
+data.frame(a = c("Beats the two baselines", "Credit adds up", "Channels can be told apart", "Holds across settings"),
+  b = c("Error in the last 26 weeks at least 5% lower than the same model without ads, and lower than using the same week last year", "Ads get under 100% of sales, no channel is below zero, and sales without ads stay above zero every week",
+        "Overlap score (variance inflation factor) below 5, counting trend and season", "One channel has the best return on the next dollar in at least 80% of 120 settings"),
+  c = paste(passes, "of 14")) |> setNames(c("Check", "Pass Mark", "Brands Passing")) |> table_of("llr")
+```
+
+```{r}
+#| label: fig-checks
+#| fig-height: 3.9
+#| fig-cap: "First column: error compared with the model without ads, where plus is better. f7e5ba and 4a762f fail it because last year's sales did better. Second: credit to ads. 246b6e has a channel below zero, and ff5c2c and 09113a have weeks where sales without ads fall below zero. Third: overlap score. Fourth: share of settings that agree."
+#| fig-alt: "Grid of 14 brands and four checks. Three brands pass three checks. None passes four. The credit check fails for 12 of 14 brands."
+B0 <- \(s, col) brands[[col]][brands$series == s]
+stopifnot(sum(brands$checks_passed == 3) == 3, B0("246b6e", "credit_lowest") < 0, B0("ff5c2c", "credit_lowest") > 0, B0("09113a", "credit_lowest") > 0, B0("f7e5ba", "error_ads") > B0("f7e5ba", "error_last_year"), B0("4a762f", "error_ads") > B0("4a762f", "error_last_year"))
+chart_checks()
+```
+
+The credit problem isn't limited to one unlucky setting. Across all 14 brands and 120 settings, `r num(sum(every$credit_total >= 100))` of `r num(nrow(every))` models credit ads with 100% of sales or more. Two published examples that use this dataset found the same thing, with credit of [115%](https://mcpanalytics.ai/articles/marketing-mix-model-can-you-believe-the-channel-split) and [311%](https://mcpanalytics.ai/articles/media-mix-model-fit-weeks-does-the-split-add-up) of orders for one brand each.
+
+## A Good Forecast Isn't Proof
+
+**If a brand spends more when demand is already high, the model can give ads far too much credit.** Real data can't show how wrong the model is, because the true effect is unknown. So the same model was run on made-up sales where the answer is known, with 200 runs for each case.
+
+```{r}
+#| label: fig-simulation
+#| fig-height: 2.8
+#| fig-cap: "Hidden demand is a slow swing in sales that the data doesn't record. The made-up sales match the main brand's sales level, season, and noise."
+#| fig-alt: "Range chart of four cases. With random spending and a true effect of 25%, the model typically credits 27%. With spending that follows the season, 28%. With spending that follows hidden demand, 100%. When ads do nothing and spending follows hidden demand, 71%."
+chart_simulation()
+```
+
+- **The forecast looks best when the credit is most wrong.** The model beat the version without ads in `r pct(K(nothing, "beats_no_ads_5pct"))` of runs where ads did nothing, but in only `r pct(K(random, "beats_no_ads_5pct"))` of runs where spending was random and ads worked.
+- **The ranges don't warn you.** A 90% range should hold the truth about 90% of the time. It did in `r pct(cov_total(random, 0.7))` of runs with random spending, and in `r if (cov_total(hidden, 0.7) < 1) "under 1%" else stop("check")` when spending followed hidden demand.
+- **A weaker link still misleads.** With a link of 0.3 between spending and hidden demand instead of 0.7, the model credits about `r pct(cover$estimated_effect[cover$case == hidden & cover$channel == "total" & cover$follows_demand == 0.3])` when the truth is 25%.
+
+Real brands do spend more when demand is high. In Black Friday week, the typical brand here sold 2.0 times its recent average and spent 1.6 times. The season terms catch some of that, but not demand the data doesn't record. The simulation shows what can happen, not how likely it is for any one brand.
+
+Published research points the same way. [Chen and Lim (2026)](https://arxiv.org/abs/2611.06111) found that the model with the best fit is often not the one that gets ad returns right, and they recommend checking models against experiments.
+
+## One Brand in Depth
+
+The main brand, ab0b8d, sells food and drink in US dollars. The plan's rule picked it: it has the most weeks, `r M("weeks")`, of the brands that pass every data test with at least three channels. The data runs from August 31, 2020 to November 19, 2023.
+
+### Three Versions Give Three Answers
+
+```{r}
+#| label: fig-versions
+#| fig-height: 1.95
+#| fig-cap: "Bars show 90% ranges. No range was calculated for the simple regression."
+#| fig-alt: "Range chart. The simple regression credits ads with 29% of sales. The version with carryover and diminishing returns credits 59%, with a range from 47% to 128%. The Bayesian version credits 42%, with a range from 24% to 62%."
+chart_versions()
+```
+
+- **The simple regression is unsteady.** It explains `r pct(100 * simple$r2)` of the weekly swings in the earlier weeks. But adding the last 26 weeks cuts its estimate for Search from `r usd(simple$early["search"], 2)` to `r usd(simple$all["search"], 2)` in sales per dollar. It also assumes that every extra dollar works as well as the first.
+- **The second version adds two standard features.** Carryover means an ad's effect fades over several weeks. Diminishing returns means each extra dollar adds less. Its range includes answers above 100%.
+- **The Bayesian version starts by assuming very large effects are unlikely,** equally for every channel. That lowers the credit and narrows the range, but the answer depends on that starting point. Across five sets of assumptions, total credit runs from `r pct(min(range5$estimate))` to `r pct(max(range5$estimate))`.
+
+The Bayesian version doesn't fix hidden demand. On made-up sales with a true effect of 25%, its average estimate was `r pct(KT(random, "estimate"))` when spending was random and `r pct(KT(hidden, "estimate"))` when it followed hidden demand.
+
+### Last Year's Sales Were the Better Guide
+
+```{r}
+#| label: fig-forecast
+#| fig-height: 2.8
+#| fig-cap: "The version with carryover and diminishing returns, fitted on earlier weeks only. It was given the actual spending in these weeks, so this checks the model and isn't a true forecast."
+#| fig-alt: "Line chart of weekly sales from late May to mid-November 2023. The model runs well below actual sales from August to October. The same week last year stays closer."
+chart_forecast()
+```
+
+```{r}
+#| label: tbl-errors
+#| tbl-colwidths: [46, 18, 18, 18]
+#| tbl-cap: "Average Weekly Error over the Last 26 Weeks"
+bm <- bayes_error[bayes_error$version == "main", ]
+data.frame(a = c("With carryover and diminishing returns", "Bayesian version"), b = usd(c(M("error_ads"), bm$with_ads)), c = usd(c(M("error_no_ads"), bm$without_ads)), d = usd(c(M("error_last_year"), bm$last_year))) |>
+  setNames(c("Version", "With Ads", "Without Ads", "Same Week Last Year")) |> table_of("lrrr")
+```
+
+One stretch shows what goes wrong. From July 31 to October 1, 2023, spending was `r pct(fall("ad_spending"))` lower than in the ten weeks before. The model expected sales to be `r pct(fall("with_ads"))` lower. They were `r pct(fall("actual"))` lower. That fits a model that gives ads too much credit, though it doesn't prove it.
+
+### What the Model Credits to Each Channel
+
+```{r}
+#| label: tbl-channels
+#| tbl-colwidths: [40, 20, 20, 20]
+#| tbl-cap: "Share of Spending and Share of Sales Credited, Bayesian Version"
+k <- c(ch, "total")
+data.frame(a = c(channels, "All Advertising"), b = pct(sapply(k, \(x) B("share_of_spending", x))), c = pct(sapply(k, \(x) B("estimate", x))), d = sapply(k, \(x) span(B("lower", x), B("upper", x)))) |>
+  setNames(c("Channel", "Share of Spending", "Share of Sales Credited", "90% Range")) |> table_of("lrrr")
+```
+
+These shares cover all `r M("weeks")` weeks. Google Shopping and Performance Max are combined because Google moved Smart Shopping campaigns into Performance Max in 2022, so the two can't be read separately.
+
+## Where the Next Dollar Might Go
+
+**No channel is a clear winner.** The figures in this section come from the Bayesian version and the brand's average spending over the last 26 weeks. They compare channels, but the brand fails the checks, so they aren't a plan.
+
+```{r}
+#| label: fig-next
+#| fig-height: 2.1
+#| fig-cap: "At a 50% margin, a dollar of ads needs $2.00 in sales to pay for itself."
+#| fig-alt: "Range chart. Search returns 3.54 dollars, with a range from 0.28 to 7.13. Shopping and Performance Max returns 1.85, with a range from 1.04 to 2.63. Meta returns 3.00, with a range from minus 1.44 to 7.53."
+chart_next()
+```
+
+**The average can hide a channel that is close to full.** Each dollar spent on Shopping and Performance Max is credited with `r usd(average("shopping_pmax"), 2)` in sales on average, but the next one with only `r usd(N("estimate", "shopping_pmax"), 2)`. It never ranks first in any of the five sets of assumptions. Search ranks first in three and Meta in two.
+
+```{r}
+#| label: fig-curves
+#| fig-height: 2.5
+#| fig-cap: "The dot marks current weekly spending, and the shaded band is the 90% range. Each curve stops at the highest weekly spending in the data."
+#| fig-alt: "Three curves that rise and flatten. Shopping and Performance Max is credited with about 26,000 dollars a week at its current spending of 7,829 dollars. The range for Meta includes zero."
+top1 <- nextd |> group_by(version) |> slice_max(estimate, n = 1) |> ungroup(); stopifnot(sum(top1$channel == "search") == 3, sum(top1$channel == "meta") == 2)
+chart_curves()
+```
+
+### The Same Budget, Split Differently
+
+```{r}
+#| label: tbl-budget
+#| tbl-colwidths: [38, 20, 20, 22]
+#| tbl-cap: "Best Split of the Same Weekly Budget, for Comparison Only"
+data.frame(a = channels, b = paste0(usd(sapply(ch, \(x) G("now", x))), " (", pct(sapply(ch, \(x) G("now_share", x))), ")"), c = paste0(usd(sapply(ch, \(x) G("best", x))), " (", pct(sapply(ch, \(x) G("best_share", x))), ")"),
+  d = sapply(ch, \(x) span(G("share_lower", x), G("share_upper", x)))) |> setNames(c("Channel", "Now", "Best Split", "90% Range for the Best Share")) |> table_of("lrrr")
+```
+
+This split of `r usd(total_now)` a week has a `r pct(move$chance_better_pct)` chance of beating the current one, according to the model. All five sets of assumptions move money away from Shopping and Performance Max, but every range includes a loss. That makes it a good reason to test the channel, not a reason to cut it.
+
+## The Test to Run First
+
+**Pause Google Shopping and Performance Max in half of the brand's US regions.** It has the most money at stake if the model is wrong. The plan's rule could also point to Meta, which has the least certain estimate, but a Meta test would take years to show whether it pays for itself. This choice was made after seeing the results.
+
+1. **Pair up regions** with similar past sales, and pick one from each pair at random to pause.
+2. **Record both halves for 12 weeks** with nothing changed.
+3. **Pause the channel in one half for 14 weeks.** Leave out the first two while earlier ads wear off, and measure the other 12.
+4. **Avoid November and December,** when sales are much harder to predict.
+
+At a 50% margin, the channel pays for itself if sales would fall by more than `r pct(even)` without it. The model expects a fall of `r pct(expect)`, with a range of `r span(E("pause_lower"), E("pause_upper"))`.
+
+```{r}
+#| label: tbl-read
+#| tbl-colwidths: [30, 70]
+#| tbl-cap: "How to Read the Result at a 50% Margin"
+data.frame(a = c(paste("Under about", pct(even - clear)), paste("About", span(even - clear, even + clear)), paste("Over about", pct(even + clear))),
+  b = c("The channel doesn't pay for itself. Cut it back.", "Not settled. Keep the test running.", "The channel pays for itself. Keep it.")) |> setNames(c("Drop in Sales", "What It Means")) |> table_of("ll")
+```
+
+**The 14 weeks may not be enough.** If the channel adds nothing, the test has an `r pct(100 * no_if_zero)` chance of showing that it doesn't pay for itself. If the model's `r pct(expect)` is right, the chance of a clear yes is only about `r pct(100 * yes_if_right)`, and it would take about `r long_weeks` measured weeks, with as many before the pause, to raise that to 80%. That longer test would cost about `r near((long_weeks + 2) * lost, 1000)`.
+
+**Expected cost:** about `r near(14 * lost, 1000)` in lost profit over 14 weeks, with a range from almost nothing to `r near(7 * E("lost_upper"), 1000)`. This counts the ad spending saved, and assumes the model is right.
+
+These figures assume the gap between the two halves varies by 15% of sales from week to week. At 10%, the same test could find a drop of `r pct(noise(10, 12))`. At 20%, it could only find `r pct(noise(20, 12))`. The data has no regional sales, so check this against the brand's own history first.
+
+Pausing the whole country at once wouldn't work. The brand's sales vary so much that even 96 weeks couldn't find an 18% drop.
+
+## What to Do
+
+1. **Leave the budget as it is.** The expected gain is small, and the range includes a loss.
+2. **Agree on the margin first.** It sets the pass mark for the test. Shopping and Performance Max pays for itself at a drop of more than `r pct(even * 5 / 3)` with a 30% margin, `r pct(even)` with 50%, or `r pct(even * 5 / 7)` with 70%.
+3. **Check regional sales.** Past weeks will show how much the gap between two halves varies, and so how long the test needs to be.
+4. **Run the Shopping and Performance Max test,** and agree on what each result will lead to before it starts.
+5. **Use the result to check the model.** If the test and the model disagree, trust the test.
+
+## Why This Can't Prove Cause
+
+In a separate project, an [email test](https://github.com/pct1992-hub/email-ab-test) split 64,000 customers at random. The groups were alike on average before the emails went out, so the difference in what they spent could be credited to the email.
+
+Nothing here was split at random. Brands chose when to spend, and the typical brand spent more in busy weeks such as Black Friday. The model can only show that sales and spending moved together, which is why this report says "the model credits" and why it ends with a test.
+
+## Limits
+
+- **No random groups.** Nothing here proves that an ad caused a sale.
+- **Some spending is missing.** Only Google, Meta, and TikTok are included. Affiliates, email costs, and ads on the brand's own name aren't recorded.
+- **Online sales only, before returns.** Any effect on store sales is invisible.
+- **No product costs.** Profit depends on the margin you assume.
+- **Short histories.** Some seasons appear only once or twice, and the main brand's data ends before Black Friday 2023.
+- **Anonymous brands.** Odd weeks can't be checked against real events, such as a product launch.
+- **Not normal returns for a channel.** These results describe these brands and years only.
+- **The checks aren't perfect.** In the made-up sales, they rejected most runs even when spending was random, and they let a few bad runs through.
+
+## Method and Data
+
+**Cleaning.** PostgreSQL loaded 132,759 daily rows. Country rows were removed so sales weren't counted twice, along with partial weeks. Days were added up to Monday-to-Sunday weeks. Money is never added across brands, because they use nine currencies. The [data notes](`r repo`/blob/main/docs/data_notes.md) list eleven traps and what was done about each.
+
+**Choosing brands.** A brand needed at least 104 full weeks, two or more channels in use, channels that don't overlap too much, and no long breaks or tracking jumps. The other 79 brands failed at least one test, and many failed more than one.
+
+```{r}
+#| label: tbl-left
+#| tbl-colwidths: [70, 30]
+#| tbl-cap: "Why 79 Brands Were Left Out"
+lab <- c("Break of eight weeks or more" = "A channel stops for eight weeks or more", "Under 104 weeks" = "Under 104 full weeks", "Branded search clicks jump fivefold" = "Clicks on the brand's own name jump fivefold, a sign that tracking changed", "One channel in use" = "Only one channel in use",
+  "Repeats another brand" = "Repeats another brand's sales", "Overlap of 5 or more" = "Channels overlap too much", "Impossible order counts" = "Impossible order counts")
+stopifnot(identical(as.integer(why[names(lab)]), c(41L, 35L, 26L, 16L, 4L, 3L, 1L)))
+data.frame(a = unname(lab), b = as.integer(why[names(lab)])) |> setNames(c("Reason", "Brands")) |> table_of("lr")
+```
+
+**Model.** Weekly sales are explained by a trend, a yearly season, an optional sales calendar, and each channel's spending with carryover and diminishing returns. Each brand was run with 120 settings. The setting was chosen using only the weeks before the last 26. Discounts were left out, because they are only known once an order is placed.
+
+**Ranges.** For the main brand, 2,000 resamples of the model's misses in eight-week blocks, repeating the whole search each time. The Bayesian version uses `brms` in R, with the same starting assumptions for every channel.
+
+**Changes to the plan.** One, on December 31, 2026: the test covers Shopping and Performance Max, chosen after the results were seen. All code, results, and the plan are on [GitHub](`r repo`).
+
+### Sources
+
+- **Data:** Anderson, A. (2024). Multi-Region Marketing Mix Modelling (MMM) Dataset for Several eCommerce Brands, version 3. figshare. <https://doi.org/10.6084/m9.figshare.25314841.v3>. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes made: country rows and partial weeks were removed, daily rows were added up to weeks, brands that repeat another brand's sales were left out, and some channels were combined.
+- Chan, D., and Perry, M. (2017). [Challenges and Opportunities in Media Mix Modeling](https://research.google/pubs/challenges-and-opportunities-in-media-mix-modeling/). Google.
+- Chen, H., and Lim, A. (2026). [When Predictive Fit Misleads: Selecting Marketing Mix Models Using Experimental RoAS Benchmarks](https://arxiv.org/abs/2611.06111). arXiv.
+- MCP Analytics (2026). [Can You Believe Its Channel Split?](https://mcpanalytics.ai/articles/marketing-mix-model-can-you-believe-the-channel-split) and [Does the Split of Orders Add Up?](https://mcpanalytics.ai/articles/media-mix-model-fit-weeks-does-the-split-add-up)

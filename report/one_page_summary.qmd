@@ -1,0 +1,104 @@
+---
+lang: en
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dpi: 260
+    fig.width: 7.2
+format:
+  typst:
+    papersize: us-letter
+    margin:
+      x: 0.65in
+      top: 0.5in
+      bottom: 0.45in
+    mainfont: "Segoe UI"
+    fontsize: 9pt
+    include-in-header: summary_header.typ
+---
+
+```{r}
+#| label: setup
+source("charts.R")
+app <- "https://pct1992-marketing-budget-planner.share.connect.posit.cloud/"
+repo <- "https://github.com/pct1992-hub/marketing-mix-model"
+ch <- names(channels); esc <- \(x) gsub("$", "\\$", x, fixed = TRUE)
+
+# The regional test: 12 weeks measured, 15% weekly variation
+even <- E("break_even_pct"); expect <- E("pause_pct"); tc <- qt(.975, 22); se <- 15 * sqrt(2 / 12); clear <- tc * se
+no_if_zero <- pt(-tc, 22, ncp = -even / se); long_weeks <- ceiling(power.t.test(delta = expect - even, sd = 15, power = .8)$n); lost <- E("weekly_profit_lost") / 2
+year_cost <- 52 * E("spending")
+```
+
+```{=typst}
+#set document(title: "Hold the Ad Budget and Run One Test First", author: "Peter Thompson")
+#set page(numbering: none)
+#set par(justify: false, leading: 0.6em, spacing: 0.8em)
+#text(size: 18pt, weight: "bold")[Hold the Ad Budget and Run One Test First]
+#v(-3pt)
+#text(size: 10.5pt, fill: rgb("#4d4d4d"))[One-Page Recommendation for a Head of Marketing and a CFO]
+#v(-2pt)
+#text(size: 9pt)[Peter Thompson #h(6pt) | #h(6pt) December 31, 2026]
+#v(5pt)
+```
+
+**Don't move ad money based on this model yet. Test Google Shopping and Performance Max first.** The model splits a brand's sales between its ad channels and everything else. It was tried on 14 online brands, and none passed all four trust checks. This page covers the main brand, an anonymous US food and drink seller that spends about `r near(total_now, 100)` a week on ads.
+
+```{r}
+#| output: asis
+tile <- \(label, big, small) sprintf("tile([%s], [%s], [%s])", label, esc(big), esc(small))
+cat("```{=typst}\n#grid(columns: (1fr, 1fr, 1fr), rows: 59pt, gutter: 8pt,\n", paste(c(
+  tile("Money to Move Now", "$0", paste0("The best new split could lose ", near(-move$change_lower, 10), " or gain ", near(move$change_upper, 10), " in weekly sales.")),
+  tile("Spending to Test", paste(near(year_cost, 1000), "a Year"), paste0("Google Shopping and Performance Max, ", pct(G("now_share", "shopping_pmax")), " of current ad spending.")),
+  tile("Expected Cost of the Test", near(14 * lost, 1000), paste0("Lost profit after ad savings. Range: almost nothing to ", near(7 * E("lost_upper"), 1000), "."))), collapse = ",\n"), ")\n```\n", sep = "")
+```
+
+# What to Move, Leave, and Test
+
+```{r}
+#| tbl-colwidths: [29, 16, 25, 30]
+data.frame(a = channels, b = usd(sapply(ch, \(x) N("spending_now", x))), c = paste0(usd(sapply(ch, \(x) N("estimate", x)), 2), " (", span(sapply(ch, \(x) N("lower", x)), sapply(ch, \(x) N("upper", x)), \(v) usd(v, 2)), ")"),
+  d = c("**Leave.** Promising, but uncertain.", "**Test first.** Most money at stake.", "**Leave.** A test would take years.")) |>
+  setNames(c("Channel", "Weekly Spending", "Sales from the Next Dollar", "What to Do")) |> knitr::kable(format = "pipe", align = "lrrl", row.names = FALSE)
+```
+
+[Ranges are 90%. At a 50% margin, the next dollar pays for itself at $2.00 in sales. The 50% is an example, because the data has no costs.]{style="font-size: 8pt; color: #4d4d4d"}
+
+# The Test
+
+Pause Google Shopping and Performance Max in half of the US regions for 14 weeks, chosen at random from matched pairs, and compare sales with the other half. Avoid November and December. The model expects sales to fall by `r pct(expect)` without the channel. At a 50% margin, the channel breaks even at a fall of `r pct(even)`.
+
+```{r}
+#| tbl-colwidths: [28, 72]
+data.frame(a = c(paste("Under about", pct(even - clear)), paste("About", span(even - clear, even + clear)), paste("Over about", pct(even + clear))),
+  b = c("It doesn't pay for itself. Cut it back.", paste0("Not settled. Keep going. If the model is right, expect about ", long_weeks + 2, " weeks and ", near((long_weeks + 2) * lost, 1000), " in all."), "It pays for itself. Keep it.")) |>
+  setNames(c("Fall in Sales", "Decision")) |> knitr::kable(format = "pipe", align = "ll", row.names = FALSE)
+```
+
+If the channel adds nothing, 14 weeks has an `r pct(100 * no_if_zero)` chance of showing that it doesn't pay for itself. These figures assume the gap between the two halves varies by 15% of sales a week, so check past regional sales first.
+
+# How Sure We Are
+
+**Not sure enough to move money.** For `r word(over)` of the 14 brands, the model credits ads with more than all of the brand's sales. For the main brand, last year's sales predicted the last 26 weeks better than the model did. In made-up sales where the answer is known, it goes far wrong when a brand spends more because demand is already high:
+
+```{r}
+#| fig-height: 1.75
+#| fig-alt: "Range chart of four made-up cases. With random or seasonal spending and a true effect of 25%, the model typically credits 27% or 28%. When spending follows hidden demand, it credits 100%. When ads do nothing, it still credits 71%."
+chart_simulation(compact = TRUE)
+```
+
+# What to Settle Before the Test
+
+1. **CFO:** the real gross margin. The break-even fall is `r pct(even * 5 / 3)` at a 30% margin, `r pct(even)` at 50%, and `r pct(even * 5 / 7)` at 70%.
+2. **Head of marketing:** past sales by region, and a start date outside the holidays.
+3. **Both:** agreement on the decision table above.
+
+```{r}
+#| output: asis
+cat("```{=typst}\n#v(1pt)\n#block(width: 100%, stroke: 0.8pt + rgb(\"#1f6fd0\"), radius: 4pt, inset: 7pt)[*Try It Yourself.* The #link(\"", app, "\")[Marketing Budget Planner] lets you move a weekly budget between channels, change the margin, and plan the test. No sign-in is needed, and it may need a moment to start.]\n",
+    "#text(size: 7.8pt, fill: rgb(\"#4d4d4d\"))[Method, sources, and all limits: #link(\"", repo, "/blob/main/report/marketing_mix_report.pdf\")[full report]. Data: Anderson, A. (2024), #link(\"https://doi.org/10.6084/m9.figshare.25314841.v3\")[figshare], #link(\"https://creativecommons.org/licenses/by/4.0/\")[CC BY 4.0], with days added up to weeks and some channels combined. It covers online sales and Google, Meta, and TikTok spending only. The model shows how sales and spending moved together. It doesn't prove that an ad caused a sale.]\n```\n", sep = "")
+```

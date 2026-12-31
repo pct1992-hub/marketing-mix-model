@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | Search | 12% | 10% | 1% to 21% |
 | Shopping and Performance Max | 71% | 22% | 13% to 32% |
-| Meta | 17% | 9% | -5% to 26% |
+| Meta | 17% | 9% | -5% to 25% |
 | All advertising | 100% | 42% | 24% to 62% |
 
 - **The answer depends on the starting assumptions.** Across five versions, total credit runs from 31% to 47%, and the ranges together span 14% to 72%.
@@ -99,7 +99,7 @@ Turning ads off and on nationally couldn't find an 18% drop even in 96 weeks, be
 | --- | --- | --- | --- | --- |
 | 10% a week | 15% | 12% | 10% | 8% |
 | 15% a week | 23% | 18% | 15% | 12% |
-| 20% a week | 30% | 24% | 21% | 16% |
+| 20% a week | 30% | 24% | 20% | 16% |
 
 Each figure is the smallest drop a test would find 80% of the time, from base R's `power.t.test`. **The weekly variation is an assumption,** because the data has no regional sales. With about 430 orders a week, chance alone moves the gap by about 10%, so it can't be much lower. Check it with past regional sales before starting.
 
