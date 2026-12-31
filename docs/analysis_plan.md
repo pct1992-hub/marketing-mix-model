@@ -116,3 +116,7 @@ Unpaid clicks stay out of the main model. Ads may cause them, so including them 
 ## Changes After Approval
 
 Any change after approval is listed here with its date and reason.
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| December 31, 2026 | The test covers Google Shopping and Performance Max. | The plan asks for the channel with the most money at stake and the least certainty. Those turned out to be two different channels: Shopping and Performance Max has the most money at stake, and Meta has the least certain estimate. A Meta test would take years to show whether it pays for itself. Chosen after the results were seen. |

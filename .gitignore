@@ -2,3 +2,6 @@ data/raw/
 .Rhistory
 .RData
 .Rproj.user/
+
+# Saved model fits (rebuilt by R/07_bayesian.R)
+models/

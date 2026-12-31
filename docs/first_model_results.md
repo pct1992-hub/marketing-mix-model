@@ -1,7 +1,7 @@
 # First Model Results
 
 **Author:** Peter Thompson
-**Status:** First version, December 30, 2026. Ranges and the simulation are in [Simulation and Ranges](simulation_and_ranges.md). The budget and the test design are still to come.
+**Status:** First version, December 30, 2026. Ranges and the simulation are in [Simulation and Ranges](simulation_and_ranges.md). The budget and the test design are in [Bayesian Version, Budget, and Test Design](bayesian_budget_and_test.md).
 **Data:** Anderson, A. (2024), figshare, https://doi.org/10.6084/m9.figshare.25314841.v3, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Main Finding

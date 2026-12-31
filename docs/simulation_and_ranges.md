@@ -1,7 +1,7 @@
 # Simulation and Ranges
 
 **Author:** Peter Thompson
-**Status:** First version, December 30, 2026. The budget and the test design are still to come.
+**Status:** First version, December 30, 2026. The budget and the test design are in [Bayesian Version, Budget, and Test Design](bayesian_budget_and_test.md).
 **Data:** Anderson, A. (2024), figshare, https://doi.org/10.6084/m9.figshare.25314841.v3, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Main Finding
@@ -72,7 +72,7 @@ The ranges are slightly too narrow in the best case, and they miss when spending
 1. **True effects in the simulation:** Search 5%, Shopping and Performance Max 12%, Meta 8%. These are made up, not estimates for this brand.
 2. **Hidden demand:** a slow-moving pattern that makes up half of the week-to-week noise. When it makes up a quarter and the link is 0.5, the model credits 70%.
 3. **Timing:** these sizes were chosen after the first model results were seen, so the simulation shows what can happen, not how likely it is for this brand.
-4. **Resampling instead of the Bayesian version for now:** `brms` needs Rtools, which isn't installed on this computer. The plan names resampling as the fallback.
+4. **Resampling came first.** The Bayesian version was added after Rtools was installed, and is in [Bayesian Version, Budget, and Test Design](bayesian_budget_and_test.md).
 
 ## Files
 
