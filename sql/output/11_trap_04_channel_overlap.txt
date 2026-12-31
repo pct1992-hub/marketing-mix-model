@@ -1,0 +1,38 @@
+DROP TABLE
+SELECT 262720
+CREATE INDEX
+ANALYZE
+DROP FUNCTION
+CREATE FUNCTION
+DROP TABLE
+SELECT 659
+ Grouping | Brands With Two or More Channels | Overlap Below 5 | 5 to 10 (Shaky) | 10 or More (Cannot Separate) | Median Highest Overlap | 5 or More Once Trend and Season Are Added 
+----------+----------------------------------+-----------------+-----------------+------------------------------+------------------------+-------------------------------------------
+ A        |                               84 |              80 |               2 |                            2 |                   1.64 |                                          
+ B        |                               82 |              78 |               3 |                            1 |                   1.68 |                                          
+ C        |                               77 |              74 |               2 |                            1 |                   1.63 |                                        17
+
+ Grouping | Brand  |         Channel          | Overlap (VIF) 
+----------+--------+--------------------------+---------------
+ A        | 1d2a1c | Google Paid Search       |          10.1
+ A        | 1d2a1c | Google Shopping          |           9.6
+ A        | 2a3889 | Google Paid Search       |           5.5
+ A        | 8cfe3c | Meta Instagram           |          24.7
+ A        | 8cfe3c | Google Performance Max   |          21.9
+ A        | 8cfe3c | Meta Facebook            |          11.5
+ A        | f7e5ba | Meta Facebook            |           8.9
+ A        | f7e5ba | Meta Instagram           |           8.5
+ B        | 1d2a1c | Google Paid Search       |           8.7
+ B        | 1d2a1c | Google Shopping and PMax |           6.9
+ B        | 2a3889 | Google Paid Search       |           5.8
+ B        | 8cfe3c | Meta Instagram           |          25.3
+ B        | 8cfe3c | Google Shopping and PMax |          22.6
+ B        | 8cfe3c | Meta Facebook            |          11.5
+ B        | f7e5ba | Meta Facebook            |           9.2
+ B        | f7e5ba | Meta Instagram           |           8.4
+ C        | 1d2a1c | Google Paid Search       |           8.7
+ C        | 1d2a1c | Google Shopping and PMax |           6.7
+ C        | 2a3889 | Google Paid Search       |           5.8
+ C        | 8cfe3c | Google Shopping and PMax |          21.3
+ C        | 8cfe3c | Meta                     |          20.6
+

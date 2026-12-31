@@ -1,0 +1,77 @@
+DROP TABLE
+SELECT 279
+ Grouping | Brands | Qualify, Three or More Channels | Qualify, Two or More Channels 
+----------+--------+---------------------------------+-------------------------------
+ A        |     93 |                               0 |                             3
+ B        |     93 |                               2 |                             9
+ C        |     93 |                               4 |                            14
+
+ No. |                  Reason                   | Removed at This Test | Brands Left | All Brands Failing This Test 
+-----+-------------------------------------------+----------------------+-------------+------------------------------
+   1 | Repeats Another Brand's Sales             |                    4 |          89 |                            4
+   2 | Under 104 Complete Weeks                  |                   35 |          54 |                           35
+   3 | Impossible Order Counts                   |                    1 |          53 |                            1
+   4 | Only One Channel in Use                   |                    7 |          46 |                           16
+   5 | Channel Overlap of 5 or More              |                    1 |          45 |                            3
+   6 | Break of Eight Weeks or More in a Channel |                   26 |          19 |                           41
+   7 | Branded Search Clicks Jump Fivefold       |                    5 |          14 |                           26
+
+ Brand  |       Category       | Currency | Weeks | First Week | Last Week  | Median Weekly Orders | Channels |                  Channels in Use                   | Highest Overlap | Overlap With Trend and Season | Longest Quiet Run (Weeks) | Three or More | Largest Jump in Orders | Largest Jump in a Channel 
+--------+----------------------+----------+-------+------------+------------+----------------------+----------+----------------------------------------------------+-----------------+-------------------------------+---------------------------+---------------+------------------------+---------------------------
+ ab0b8d | Food & Drink         | USD      |   168 | 2020-08-31 | 2023-11-13 |                  392 |        3 | Google Paid Search, Google Shopping and PMax, Meta |            2.02 |                          2.56 |                         0 | t             |                    2.1 |                       5.4
+ f7e5ba | Home & Garden        | GBP      |   154 | 2021-06-14 | 2024-05-20 |                  604 |        3 | Google Paid Search, Google Shopping and PMax, Meta |            1.80 |                          9.01 |                         3 | t             |                    1.6 |                       3.5
+ ff5c2c | Apparel              | USD      |   150 | 2021-06-28 | 2024-05-06 |                  160 |        3 | Google Paid Search, Google Shopping and PMax, Meta |            1.33 |                          1.61 |                         0 | t             |                    2.5 |                       3.4
+ 4a762f | Apparel              | USD      |   146 | 2021-08-02 | 2024-05-13 |                871.5 |        3 | Google Paid Search, Google Shopping and PMax, Meta |            4.99 |                          7.44 |                         2 | t             |                    3.5 |                       7.8
+ 72a86a | Autos & Vehicles     | USD      |   249 | 2019-08-19 | 2024-05-20 |                  224 |        2 | Google Paid Search, Google Shopping and PMax       |            1.79 |                          7.79 |                         0 | f             |                    1.4 |                       2.4
+ 2b15ee | Apparel              | USD      |   224 | 2020-02-10 | 2024-05-20 |                 74.5 |        2 | Google Shopping and PMax, Meta                     |            1.00 |                          1.81 |                         3 | f             |                    3.6 |                       7.0
+ 09113a | Apparel              | USD      |   206 | 2020-06-15 | 2024-05-20 |                715.5 |        2 | Google Shopping and PMax, Meta                     |            1.01 |                          1.77 |                         0 | f             |                    2.9 |                       6.5
+ d0f788 | Home & Garden        | GBP      |   166 | 2020-04-20 | 2023-06-19 |                  295 |        2 | Google Paid Search, Google Shopping and PMax       |            1.23 |                          2.20 |                         1 | f             |                    1.7 |                       2.2
+ 5488b0 | Apparel              | CLP      |   130 | 2021-11-29 | 2024-05-20 |                  992 |        2 | Google Shopping and PMax, Meta                     |            1.69 |                          2.06 |                         0 | f             |                    2.2 |                       2.8
+ a085f3 | Health               | GBP      |   119 | 2021-12-27 | 2024-04-01 |                  206 |        2 | Google Shopping and PMax, Meta                     |            2.66 |                          5.49 |                         0 | f             |                    2.2 |                       9.9
+ 32cdd7 |                      | GBP      |   118 | 2022-02-21 | 2024-05-20 |                 1446 |        2 | Google Shopping and PMax, Meta                     |            3.03 |                          4.77 |                         1 | f             |                    3.4 |                       4.4
+ fd215d |                      | GBP      |   113 | 2022-03-28 | 2024-05-20 |                  503 |        2 | Google Paid Search, Google Shopping and PMax       |            1.02 |                          1.63 |                         5 | f             |                    1.4 |                      13.3
+ 246b6e | Arts & Entertainment | GBP      |   109 | 2022-04-18 | 2024-05-13 |                  795 |        2 | Google Shopping and PMax, Meta                     |            1.24 |                          5.34 |                         5 | f             |                    1.8 |                      10.2
+ b01972 | Other                | EUR      |   106 | 2021-10-11 | 2023-10-16 |                157.5 |        2 | Google Shopping and PMax, Meta                     |            1.28 |                          1.91 |                         6 | f             |                    3.5 |                       4.6
+
+ Brand  | Weeks | Channels | Highest Overlap | Week of Jump | Branded Clicks a Week Before | After | Times  
+--------+-------+----------+-----------------+--------------+------------------------------+-------+--------
+ 3fb90b |   175 |        3 |            1.19 | 2021-04-05   |                            0 |    73 |   74.4
+ bfb6f6 |   235 |        2 |            1.50 | 2023-07-03   |                         2372 |    97 |   24.3
+ 200b40 |   195 |        2 |            2.04 | 2022-01-24   |                         2803 |     1 | 1180.8
+ 098228 |   194 |        2 |            1.10 | 2024-01-22   |                           96 |     2 |   33.9
+ 35249e |   104 |        2 |            2.68 | 2022-01-31   |                         1371 | 15223 |   11.1
+
+ Weeks Needed | Overlap Limit | Longest Break Allowed (Weeks) | Three or More Channels | Two or More Channels 
+--------------+---------------+-------------------------------+------------------------+----------------------
+          104 |             5 |                             4 |                      4 |                   11
+          104 |             5 |                             8 |                      4 |                   14
+          104 |             5 |                            13 |                      5 |                   15
+          104 |            10 |                             4 |                      4 |                   11
+          104 |            10 |                             8 |                      4 |                   14
+          104 |            10 |                            13 |                      5 |                   15
+          130 |             5 |                             4 |                      4 |                    9
+          130 |             5 |                             8 |                      4 |                    9
+          130 |             5 |                            13 |                      4 |                    9
+          130 |            10 |                             4 |                      4 |                    9
+          130 |            10 |                             8 |                      4 |                    9
+          130 |            10 |                            13 |                      4 |                    9
+          156 |             5 |                             4 |                      1 |                    5
+          156 |             5 |                             8 |                      1 |                    5
+          156 |             5 |                            13 |                      1 |                    5
+          156 |            10 |                             4 |                      1 |                    5
+          156 |            10 |                             8 |                      1 |                    5
+          156 |            10 |                            13 |                      1 |                    5
+
+ Brand  |          Series          | Week of Change | Next Eight Weeks vs. Previous Eight 
+--------+--------------------------+----------------+-------------------------------------
+ ab0b8d | Google Paid Search       | 2021-03-15     |                                5.35
+ ab0b8d | Google Shopping and PMax | 2023-01-02     |                                0.25
+ f7e5ba | Google Paid Search       | 2023-04-10     |                                3.46
+ f7e5ba | Meta                     | 2021-08-09     |                                3.26
+ ff5c2c | Google Shopping and PMax | 2021-10-04     |                                3.41
+ ff5c2c | Google Paid Search       | 2023-01-02     |                                3.25
+ 4a762f | Google Shopping and PMax | 2022-01-17     |                                7.82
+ 4a762f | Google Paid Search       | 2023-11-06     |                                0.19
+ 4a762f | Orders                   | 2022-02-21     |                                3.50
+ 4a762f | Meta                     | 2022-03-14     |                                3.31
+

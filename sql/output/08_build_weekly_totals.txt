@@ -1,0 +1,22 @@
+DROP TABLE
+SELECT 11892
+ALTER TABLE
+DROP VIEW
+CREATE VIEW
+ Year | Black Friday 
+------+--------------
+ 2019 | 2019-11-29
+ 2020 | 2020-11-27
+ 2021 | 2021-11-26
+ 2022 | 2022-11-25
+ 2023 | 2023-11-24
+ 2024 | 2024-11-29
+
+ Brand-Weeks | Brands | First Week | Last Week  
+-------------+--------+------------+------------
+       11892 |     93 | 2019-07-22 | 2024-05-20
+
+ Fewest Weeks | Median Weeks | Most Weeks | Brands With 104 Weeks or More | Brands With Gaps 
+--------------+--------------+------------+-------------------------------+------------------
+           64 |          118 |        249 |                            58 |                0
+

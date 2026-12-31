@@ -1,0 +1,57 @@
+ Brand  | Other Brand |  Country  | Days Both Report | Identical Days | Identical (%) 
+--------+-------------+-----------+------------------+----------------+---------------
+ 0d1fc3 | 882ce7      | Australia |              944 |            938 |            99
+ 429c8d | ba773e      | Spain     |              506 |            500 |            99
+ 429c8d | ba773e      | Hong Kong |              913 |            905 |            99
+ 429c8d | ba773e      | Canada    |             1223 |           1207 |            99
+ 429c8d | ba773e      | Australia |              634 |            627 |            99
+ 882ce7 | ba773e      | Austria   |              451 |            448 |            99
+ 429c8d | ba773e      | Ireland   |              519 |            510 |            98
+ 0d1fc3 | 429c8d      | Australia |               62 |             60 |            97
+ 882ce7 | ba773e      | Spain     |             1462 |           1422 |            97
+ 0d1fc3 | ba773e      | Australia |              772 |            743 |            96
+ 882ce7 | ba773e      | Germany   |             1610 |           1526 |            95
+ 882ce7 | ba773e      | Australia |             1357 |           1281 |            94
+ 429c8d | 882ce7      | Spain     |              506 |            469 |            93
+ 429c8d | 882ce7      | Australia |              634 |            581 |            92
+ 0d1fc3 | 882ce7      | UK        |             1152 |           1052 |            91
+ 429c8d | ba773e      | UK        |              891 |            809 |            91
+ 429c8d | ba773e      | US        |             1193 |           1060 |            89
+ 0d1fc3 | 882ce7      | US        |              524 |            457 |            87
+ 0d1fc3 | ba773e      | UK        |              992 |            744 |            75
+ 882ce7 | ba773e      | UK        |             1551 |           1135 |            73
+ 0d1fc3 | 429c8d      | UK        |              345 |            233 |            68
+ 429c8d | 882ce7      | UK        |              891 |            547 |            61
+
+DROP TABLE
+SELECT 3973
+ Brand  | Other Brand | Shared Days | Correlation of Daily Changes | Days First Is at Least as Large (%) 
+--------+-------------+-------------+------------------------------+-------------------------------------
+ 54e100 | d0f788      |        1029 |                        0.971 |                                 100
+ 429c8d | ba773e      |        1223 |                        0.954 |                                 100
+ 0d1fc3 | 882ce7      |        1152 |                        0.914 |                                   8
+ 882ce7 | ba773e      |        1610 |                        0.863 |                                   0
+ 0d1fc3 | ba773e      |        1051 |                        0.857 |                                   0
+ 0d1fc3 | 429c8d      |         677 |                        0.848 |                                   0
+ 429c8d | 882ce7      |        1223 |                        0.813 |                                 100
+ bfb6f6 | d0f788      |        1173 |                        0.611 |                                 100
+ 54e100 | bfb6f6      |        1035 |                        0.609 |                                   0
+ 54e100 | 72a86a      |        1035 |                        0.589 |                                  91
+ 54e100 | 93dce3      |         643 |                        0.569 |                                   3
+ 72a86a | d0f788      |        1173 |                        0.561 |                                  32
+
+DROP TABLE
+SELECT 93
+ Group  | Brand  | Complete Weeks | Kept 
+--------+--------+----------------+------
+ 0d1fc3 | 882ce7 |            243 | t
+ 0d1fc3 | ba773e |            228 | f
+ 0d1fc3 | 0d1fc3 |            174 | f
+ 0d1fc3 | 429c8d |            174 | f
+ 54e100 | d0f788 |            166 | t
+ 54e100 | 54e100 |            147 | f
+
+ Brands Before | Brands After 
+---------------+--------------
+            93 |           89
+

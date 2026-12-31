@@ -1,0 +1,16 @@
+ Brands Spending More Than They Sell | Brands 
+-------------------------------------+--------
+                                   3 |     93
+
+ Brands | With Email Clicks | With Branded Search Clicks | Median % of Clicks Not Tied to Tracked Spending | Median % From Email, Branded Search, and Other 
+--------+-------------------+----------------------------+-------------------------------------------------+------------------------------------------------
+     93 |                93 |                         77 |                                              43 |                                             17
+
+ Brands | Median Correlation, Ad Spending and Direct Plus Branded Clicks | Brands Above 0.3 | Brands Below 0 
+--------+----------------------------------------------------------------+------------------+----------------
+     93 |                                                           0.60 |               72 |              9
+
+ Brands | Median Discount, Normal Weeks (%) | Median Discount, Black Friday Week (%) | Median Correlation With Ad Spending | Median Correlation With Sales | Brands Where Discounts and Ads Move Together (Above 0.3) 
+--------+-----------------------------------+----------------------------------------+-------------------------------------+-------------------------------+----------------------------------------------------------
+     93 |                               5.4 |                                    8.3 |                                0.09 |                          0.13 |                                                       18
+

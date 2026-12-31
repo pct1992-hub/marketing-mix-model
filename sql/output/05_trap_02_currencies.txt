@@ -1,0 +1,38 @@
+ Currency | Brands | Median Order Value (Local) 
+----------+--------+----------------------------
+ GBP      |     44 |                      94.37
+ USD      |     30 |                      96.88
+ EUR      |      9 |                      73.39
+ AUD      |      5 |                      79.93
+ CLP      |      1 |                   42153.68
+ DKK      |      1 |                     491.59
+ JPY      |      1 |                   10935.84
+ NZD      |      1 |                     128.61
+ ZAR      |      1 |                     734.80
+
+ Brands | Brands Changing Currency Over Time 
+--------+------------------------------------
+     93 |                                  0
+
+ Brands Whose Country Rows Use Another Currency 
+------------------------------------------------
+                                             13
+
+DROP VIEW
+CREATE VIEW
+ Brands | Sales per Ad Dollar, 25th Percentile | Median | 75th Percentile | Brands Spending More Than They Sell | Brands Spending Over Half of Sales 
+--------+--------------------------------------+--------+-----------------+-------------------------------------+------------------------------------
+     93 |                                  4.0 |    6.8 |            18.4 |                                   3 |                                  9
+
+ Brand  | Ad Spending as Share of Sales 
+--------+-------------------------------
+ 265fb7 |                          1.55
+ 78740a |                          1.23
+ e1b9e7 |                          1.21
+ 069f2d |                          0.67
+ 8d28b0 |                          0.62
+ 66fe6c |                          0.55
+ 8d8517 |                          0.53
+ 4b0d65 |                          0.52
+ 84ede2 |                          0.50
+

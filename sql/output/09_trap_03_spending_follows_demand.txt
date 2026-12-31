@@ -1,0 +1,10 @@
+DROP VIEW
+CREATE VIEW
+ Black Friday Weeks | Brands | Median Sales vs. Prior Eight Weeks | Median Spending vs. Prior Eight Weeks | % Raising Spending by Over 10% | % Raising Both by Over 10% 
+--------------------+--------+------------------------------------+---------------------------------------+--------------------------------+----------------------------
+                216 |     93 |                               2.03 |                                  1.59 |                             76 |                         71
+
+ Brands | Median Correlation | Brands Above 0.5 | Brands Below 0 
+--------+--------------------+------------------+----------------
+     93 |               0.73 |               78 |              1
+

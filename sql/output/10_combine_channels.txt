@@ -1,0 +1,23 @@
+DROP TABLE
+CREATE TABLE
+INSERT 0 27
+DROP TABLE
+SELECT 249732
+DROP TABLE
+SELECT 1953
+DROP TABLE
+SELECT 93344
+CREATE INDEX
+ANALYZE
+DROP TABLE
+SELECT 725
+ Grouping | One Channel | Two | Three | Four or More | Brands 
+----------+-------------+-----+-------+--------------+--------
+ A        |           9 |  44 |    29 |           11 |     93
+ B        |          11 |  43 |    30 |            9 |     93
+ C        |          16 |  44 |    31 |            2 |     93
+
+ Brands With a Channel Left Out | Largest Share Left Out (%) 
+--------------------------------+----------------------------
+                             18 |                        4.8
+

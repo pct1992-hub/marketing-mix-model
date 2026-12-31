@@ -1,0 +1,18 @@
+ No. |              Check               |         Brief         |   Loaded   | Match 
+-----+----------------------------------+-----------------------+------------+-------
+   1 | Columns                          | 50                    | 50         | t
+   2 | Rows (tutorial, not checked)     | 132259                | 132759     | f
+   3 | Brands                           | Close to 100; 93      | 93         | t
+   4 | Territories, Including the Total | 19                    | 19         | t
+   5 | Shortest Series (Days)           | At least 449          | 451        | t
+   6 | Series With Missing Days         | 0                     | 0          | t
+   7 | First Day                        | 2019                  | 2019-07-21 | t
+   8 | Last Day                         | 2023, or January 2024 | 2024-06-02 | f
+   9 | Series                           | Not given             | 143        | 
+  10 | Countries                        | Not given             | 18         | 
+  11 | Currencies                       | Not given             | 14         | 
+
+ Rows Without a Category | Brands Without a Category | Days Without Orders | New Orders Above All Orders | Discount Above Price 
+-------------------------+---------------------------+---------------------+-----------------------------+----------------------
+                    8110 |                        11 |                   0 |                           0 |                    0
+

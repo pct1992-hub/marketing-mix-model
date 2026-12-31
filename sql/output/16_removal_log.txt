@@ -1,0 +1,11 @@
+DROP TABLE
+SELECT 6
+ Step |                     Action                      | Daily Rows Left | Rows Removed | Brands Left | Series Left 
+------+-------------------------------------------------+-----------------+--------------+-------------+-------------
+    1 | Original File                                   |          132759 |              |          93 |         143
+    2 | Keep the "All Territories" Total Only           |           84032 |        48727 |          93 |          93
+    3 | Drop First and Last Days and Partial Weeks      |           83244 |          788 |          93 |          93
+    4 | Drop Brands That Repeat Another Brand           |           78183 |         5061 |          89 |          89
+    5 | Pass Every Fitness Test, Two or More Channels   |           15106 |        63077 |          14 |          14
+    6 | Pass Every Fitness Test, Three or More Channels |            4326 |        10780 |           4 |           4
+

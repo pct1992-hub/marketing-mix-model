@@ -1,0 +1,14 @@
+DROP VIEW
+CREATE VIEW
+        Channel         | Brand-Days | Blank Spending | Blank Spending, but Clicks or Views Recorded | Zero Spending, but Clicks or Views Recorded | Brands Using It | Blanks Between First and Last Use 
+------------------------+------------+----------------+----------------------------------------------+---------------------------------------------+-----------------+-----------------------------------
+ Google Paid Search     |      84032 |          18802 |                                            0 |                                         792 |              87 |                              8871
+ Meta Facebook          |      84032 |          24026 |                                            0 |                                           5 |              78 |                              6112
+ Google Shopping        |      84032 |          38246 |                                            0 |                                        1262 |              81 |                             10295
+ Google Performance Max |      84032 |          41697 |                                            0 |                                          76 |              87 |                              2552
+ Meta Instagram         |      84032 |          64221 |                                            0 |                                          29 |              54 |                              4380
+ Meta Other             |      84032 |          66596 |                                            0 |                                         862 |              50 |                              5083
+ Google Display         |      84032 |          68300 |                                            0 |                                        2043 |              58 |                             11794
+ Google Video           |      84032 |          77162 |                                            0 |                                          11 |              46 |                              8108
+ TikTok                 |      84032 |          82061 |                                            0 |                                           8 |              10 |                              1872
+
